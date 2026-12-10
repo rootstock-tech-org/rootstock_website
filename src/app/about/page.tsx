@@ -1,4 +1,4 @@
-import type { Metadata } from 'next';
+﻿import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
 import { existsSync } from 'node:fs';
@@ -90,7 +90,7 @@ export default function AboutPage() {
                 </div>
 
                 <p className="about-founder-label">
-                  CO-FOUNDER
+                  Director – R&D, RootStock Technology
                 </p>
 
                 <h2>{founder.name}</h2>
@@ -106,7 +106,7 @@ export default function AboutPage() {
                     rel="noopener noreferrer"
                     className="about-link"
                   >
-                    LinkedIn &nearr;
+                    LinkedIn ↗
                   </a>
                 )}
               </article>
@@ -180,3 +180,4 @@ export default function AboutPage() {
     </div>
   );
 }
+

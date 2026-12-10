@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import { useEffect, useState } from 'react';
 import Image from 'next/image';
@@ -30,9 +30,9 @@ export default function Header({ activeSection }: HeaderProps) {
   return (
     <header className={`b2b-header${scrolled || open ? ' is-scrolled' : ''}`} data-active-section={activeSection}>
       <div className="b2b-container b2b-header-inner">
-        <Link href="/" className="b2b-brand" aria-label="RootStock Technology home" onClick={() => setOpen(false)}>
+        <Link href="/" className="b2b-brand" aria-label="RootStock Technology Pvt. Ltd. home" onClick={() => setOpen(false)}>
           <Image src="/RootStock.jpeg" alt="" width={42} height={42} priority />
-          <span><strong>RootStock</strong><small>TECHNOLOGY</small></span>
+          <span><strong>RootStock</strong><small>TECHNOLOGY PVT. LTD.</small></span>
         </Link>
         <nav className="b2b-desktop-nav" aria-label="Main navigation">
           {links.map((link) => <Link href={link.href} key={link.label}>{link.label}</Link>)}
@@ -58,3 +58,4 @@ export default function Header({ activeSection }: HeaderProps) {
     </header>
   );
 }
+
