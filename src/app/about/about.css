@@ -1,0 +1,291 @@
+
+.about-main {
+  padding: 80px 0 88px;
+  background: #fff;
+}
+
+.about-intro {
+  margin-bottom: 56px;
+}
+
+.about-eyebrow {
+  margin: 0 0 16px;
+  color: var(--home-accent);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: .12em;
+}
+
+.about-page .about-intro h1 {
+  margin: 0 0 20px;
+  color: var(--b2b-ink);
+  font-size: clamp(36px, 4.5vw, 58px);
+  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: -.03em;
+}
+
+.about-intro-description {
+  margin: 0;
+  color: var(--b2b-slate);
+  font-size: 17px;
+  line-height: 1.65;
+}
+
+.about-rule {
+  display: block;
+  width: 48px;
+  height: 3px;
+  margin-top: 24px;
+  background: var(--home-accent);
+}
+
+.about-founders {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-bottom: 64px;
+}
+
+.about-founder {
+  min-width: 0;
+  padding-right: 56px;
+}
+
+.about-founder + .about-founder {
+  padding-right: 0;
+  padding-left: 56px;
+  border-left: 1px solid var(--b2b-line);
+}
+
+.about-founder-photo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 200px;
+  max-width: 100%;
+  aspect-ratio: 4 / 5;
+  margin-bottom: 28px;
+  overflow: hidden;
+  border-radius: 6px;
+  background: #edf0f2;
+}
+
+.about-founder-photo img,
+.about-mentor-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.about-photo-placeholder {
+  color: var(--b2b-muted);
+  font-size: 13px;
+}
+
+.about-founder-label {
+  margin: 0 0 10px;
+  color: var(--home-accent);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .1em;
+}
+
+.about-page .about-founder h2 {
+  margin: 0 0 18px;
+  color: var(--b2b-ink);
+  font-size: clamp(25px, 3vw, 34px);
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.about-founder-bio {
+  max-width: 520px;
+  margin: 0 0 24px;
+  color: var(--b2b-slate);
+  font-size: 16px;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+
+.about-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--home-accent);
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.about-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.about-vision {
+  padding: 48px 0 64px;
+  border-top: 1px solid var(--b2b-line);
+}
+
+.about-page .about-vision h2 {
+  margin: 0 0 18px;
+  color: var(--b2b-ink);
+  font-size: clamp(24px, 2.5vw, 30px);
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.about-vision {
+  padding: 36px 0 40px;
+  border-top: 1px solid var(--b2b-line);
+}
+
+.about-mentors {
+  padding: 48px 0 64px;
+  border-top: 1px solid var(--b2b-line);
+}
+
+.about-page .about-mentors h2 {
+  margin: 0;
+  color: var(--b2b-ink);
+  font-size: clamp(28px, 3.5vw, 40px);
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.about-mentors-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 32px;
+  margin-top: 36px;
+}
+
+.about-mentor {
+  min-width: 0;
+}
+
+.about-mentor-photo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  margin-bottom: 20px;
+  overflow: hidden;
+  border-radius: 6px;
+  background: #edf0f2;
+}
+
+.about-page .about-mentor h3 {
+  margin: 0 0 8px;
+  color: var(--b2b-ink);
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.about-mentor p {
+  margin: 0;
+  color: var(--b2b-slate);
+  font-size: 14px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.about-bottom-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px 40px;
+  padding-top: 32px;
+  border-top: 1px solid var(--b2b-line);
+}
+
+@media (max-width: 1000px) {
+  .about-founder {
+    padding-right: 32px;
+  }
+
+  .about-founder + .about-founder {
+    padding-left: 32px;
+  }
+
+  .about-mentors-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 36px 24px;
+  }
+}
+
+@media (max-width: 750px) {
+  .about-main {
+    padding: 48px 0 56px;
+  }
+
+  .about-intro {
+    margin-bottom: 40px;
+  }
+
+  .about-intro-description {
+    font-size: 16px;
+  }
+
+  .about-founders {
+    grid-template-columns: 1fr;
+    gap: 32px;
+    margin-bottom: 40px;
+  }
+
+  .about-founder {
+    padding: 0;
+  }
+
+  .about-founder + .about-founder {
+    padding: 32px 0 0;
+    border-left: none;
+    border-top: 1px solid var(--b2b-line);
+  }
+
+  .about-founder-photo {
+    margin-bottom: 24px;
+  }
+
+  .about-vision p {
+    font-size: 16px;
+  }
+
+  .about-mentors-grid {
+    gap: 32px 20px;
+  }
+
+  .about-page .about-mentor h3 {
+    font-size: 18px;
+  }
+
+  .about-bottom-links {
+    padding-top: 24px;
+  }
+}
+
+@media (max-width: 480px) {
+  .about-mentors-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .about-mentor-photo {
+    max-width: 280px;
+  }
+}
+
+.about-mentor .about-mentor-role {
+  margin-bottom: 8px;
+  color: var(--b2b-ink);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.about-mentor .about-mentor-bio {
+  color: var(--b2b-slate);
+  font-size: 14px;
+  line-height: 1.65;
+}

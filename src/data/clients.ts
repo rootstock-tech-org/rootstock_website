@@ -20,6 +20,7 @@ export const clients: Client[] = [
   { name: 'IIIT Delhi Incubation Centre', logo: '/client_logos/iiitd_ic.png', sector: 'education' },
   { name: 'Prakhar Group', logo: '/client_logos/prakhar.png', sector: 'partner' },
   { name: 'Digitech Solutions', logo: '/client_logos/Digitech.png', sector: 'partner' },
+  { name: 'Nexgen', logo: '/client_logos/nexgen.jpeg', sector: 'partner' },
 ];
 
 export const clientsBySector = (sector: ClientSector): Client[] => clients.filter(client => client.sector === sector);

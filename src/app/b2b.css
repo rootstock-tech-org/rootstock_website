@@ -35,7 +35,7 @@ html, body { overflow-x: clip; }
 .b2b-header.is-scrolled { background: rgba(255,255,255,.8); border-bottom-color: var(--b2b-line); box-shadow: 0 8px 24px rgba(18,49,61,.06); -webkit-backdrop-filter: saturate(180%) blur(18px); backdrop-filter: saturate(180%) blur(18px); }
 .b2b-header-inner { display: flex; align-items: center; min-height: 78px; gap: 40px; }
 .b2b-brand { display: inline-flex; align-items: center; gap: 10px; min-width: 190px; color: var(--b2b-ink); text-decoration: none; }
-.b2b-brand img { width: 42px; height: 42px; object-fit: cover; border-radius: 50%; mix-blend-mode: multiply; }
+.b2b-brand img { width: 42px; height: 42px; object-fit: contain; border-radius: 0; flex-shrink: 0; mix-blend-mode: multiply;}
 .b2b-brand span { display: flex; flex-direction: column; line-height: 1; }
 .b2b-brand strong { font-size: 20px; letter-spacing: -.045em; }
 .b2b-brand small { margin-top: 5px; font-size: 8px; font-weight: 700; letter-spacing: .25em; }

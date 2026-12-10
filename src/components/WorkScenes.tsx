@@ -12,13 +12,13 @@ export type VisionEventProps = {
 
 // Camera frames are crops of the product screenshots; the box sits on the detection the product drew.
 export const gearEvent: VisionEventProps = {
-  src: '/work/showcase/vision-gear-frame.webp', width: 806, height: 598,
+  src: '/work/showcase/computer-vision.png', width: 806, height: 598,
   alt: 'Construction site camera view with workers outlined by the vision system',
   box: { left: 57.9, top: 7.2, width: 40.8, height: 91.5 }, label: 'No helmet',
   title: '2 without a helmet, 1 without a vest', detail: 'Picture saved for the safety team',
 };
 export const zoneEvent: VisionEventProps = {
-  src: '/work/showcase/vision-zone-wide.webp', width: 798, height: 442,
+  src: '/work/showcase/computer-vision.png', width: 798, height: 442,
   alt: 'Camera view of a loading bay with a marked restricted zone',
   box: { left: 21.9, top: 49.1, width: 59.3, height: 48 }, label: 'Loading bay',
   title: 'Person in restricted zone “Loading bay”', detail: 'CAM 03 · Assembly line B · picture saved',
