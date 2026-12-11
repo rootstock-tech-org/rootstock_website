@@ -1,4 +1,4 @@
-:root {
+﻿:root {
   --b2b-ink: #12313d;
   --b2b-teal: #0b6b61;
   --b2b-copper: #a9522b;
@@ -35,10 +35,10 @@ html, body { overflow-x: clip; }
 .b2b-header.is-scrolled { background: rgba(255,255,255,.8); border-bottom-color: var(--b2b-line); box-shadow: 0 8px 24px rgba(18,49,61,.06); -webkit-backdrop-filter: saturate(180%) blur(18px); backdrop-filter: saturate(180%) blur(18px); }
 .b2b-header-inner { display: flex; align-items: center; min-height: 78px; gap: 40px; }
 .b2b-brand { display: inline-flex; align-items: center; gap: 10px; min-width: 190px; color: var(--b2b-ink); text-decoration: none; }
-.b2b-brand img { width: 42px; height: 42px; object-fit: cover; border-radius: 50%; mix-blend-mode: multiply; }
+.b2b-brand img { width: 42px; height: 42px; object-fit: contain; border-radius: 0; flex-shrink: 0; mix-blend-mode: multiply;}
 .b2b-brand span { display: flex; flex-direction: column; line-height: 1; }
-.b2b-brand strong { font-size: 20px; letter-spacing: -.045em; }
-.b2b-brand small { margin-top: 5px; font-size: 8px; font-weight: 700; letter-spacing: .25em; }
+.b2b-brand strong { font-size: 24px; letter-spacing: -.045em; }
+.b2b-brand small { margin-top: 4px; font-size: 10px; font-weight: 700; letter-spacing: .08em; white-space: nowrap; }
 .b2b-desktop-nav { display: flex; align-items: center; justify-content: center; gap: 30px; margin-left: auto; }
 .b2b-desktop-nav a { color: #30454d; font-size: 13px; font-weight: 700; text-decoration: none; transition: color .2s; }
 .b2b-desktop-nav a:hover { color: var(--b2b-teal); }
@@ -256,3 +256,4 @@ html, body { overflow-x: clip; }
 .apple-hero-cta, .b2b-footer-cta { cursor: pointer; }
 button.b2b-footer-cta { display: block; padding: 0; border: 0; background: transparent; color: #a8d7c5; font-size: 13px; font-weight: 700; text-align: left; margin-top: 10px; }
 @media (max-width: 680px) { .pilot-dialog { padding: 22px; } }
+
