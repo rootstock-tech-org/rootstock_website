@@ -1,96 +1,80 @@
-'use client';
-
-import { useEffect, useRef, useState } from 'react';
+import Image from 'next/image';
 import type { CSSProperties } from 'react';
+import { existsSync } from 'node:fs';
+import path from 'node:path';
 import { placeholderTestimonials as testimonials } from '@/data/testimonials';
+import TestimonialsReveal from './TestimonialsReveal';
+import '../app/founder-advisors.css';
+
+const initials = (name: string) =>
+  name
+    .split(' ')
+    .map((w) => w[0])
+    .slice(0, 2)
+    .join('')
+    .toUpperCase();
 
 export default function TestimonialsSection() {
-  const sectionRef = useRef<HTMLElement>(null);
-  const [animationReady, setAnimationReady] = useState(false);
-  const [isVisible, setIsVisible] = useState(false);
-
-  useEffect(() => {
-    const section = sectionRef.current;
-
-    if (
-      !section ||
-      !('IntersectionObserver' in window) ||
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    ) {
-      return;
-    }
-
-    setAnimationReady(true);
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setIsVisible(true);
-          observer.disconnect();
-        }
-      },
-      { threshold: 0.25 }
-    );
-
-    observer.observe(section);
-
-    return () => observer.disconnect();
-  }, []);
-
-  if (testimonials.length === 0) {
-    return null;
-  }
+  if (testimonials.length === 0) return null;
 
   return (
-    <section
-      ref={sectionRef}
-      id="testimonials"
-      className={`home-testimonials${animationReady ? ' is-ready' : ''}${isVisible ? ' is-visible' : ''}`}
-      aria-labelledby="testimonials-heading"
-    >
+    <TestimonialsReveal>
       <div className="b2b-container">
-        <h2 id="testimonials-heading">
-          What our advisors say
-        </h2>
+        <div className="fa-lift-inner">
+          <div className="fa-lift-head">
+            <h2 id="testimonials-heading">What our advisors say</h2>
+            <i aria-hidden="true" />
+          </div>
 
-        <span
-          className="home-testimonials-rule"
-          aria-hidden="true"
-        />
+          <div className="fa-cards">
+            {testimonials.map((t, index) => {
+              const hasPhoto =
+                !!t.image &&
+                existsSync(path.join(process.cwd(), 'public', t.image));
 
-        <div
-          className="home-testimonials-grid"
-          style={{
-            '--testimonial-columns': Math.min(testimonials.length, 3),
-          } as CSSProperties}
-        >
-          {testimonials.map((testimonial, index) => (
-            <article
-              key={`${testimonial.name}-${index}`}
-              className="home-testimonial"
-              style={{
-                '--testimonial-index': index,
-              } as CSSProperties}
-            >
-              <blockquote className="home-testimonial-quote">
-                <p>&ldquo;{testimonial.quote}&rdquo;</p>
-              </blockquote>
+              return (
+                <article
+                  key={`${t.name}-${index}`}
+                  className="fa-card"
+                  style={{ '--i': index } as CSSProperties}
+                >
+                  <span className="fa-card-q" aria-hidden="true">
+                    &ldquo;
+                  </span>
 
-              <div className="home-testimonial-person">
-                <p className="home-testimonial-name">
-                  {testimonial.name}
-                </p>
+                  <blockquote>
+                    <p>{t.quote}</p>
+                  </blockquote>
 
-                <p className="home-testimonial-role">
-                  {[testimonial.role, testimonial.company]
-                    .filter(Boolean)
-                    .join(', ')}
-                </p>
-              </div>
-            </article>
-          ))}
+                  <div className="fa-who">
+                    {hasPhoto ? (
+                      <Image
+                        src={t.image!}
+                        alt={t.name}
+                        width={88}
+                        height={88}
+                      />
+                    ) : (
+                      <span
+                        className="fa-who-initials"
+                        aria-hidden="true"
+                      >
+                        {initials(t.name)}
+                      </span>
+                    )}
+                    <div>
+                      <h3>{t.name}</h3>
+                      <p>
+                        {[t.role, t.company].filter(Boolean).join(', ')}
+                      </p>
+                    </div>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
         </div>
       </div>
-    </section>
+    </TestimonialsReveal>
   );
 }

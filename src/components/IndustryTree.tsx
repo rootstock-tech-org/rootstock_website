@@ -7,19 +7,19 @@ import Link from 'next/link';
 const industries = [
   {
     id: 'education',
-    title: 'Education & training',
+    title: 'EdTech',
     description: 'AI tutors · Interactive labs',
     href: '/solutions/education',
   },
   {
     id: 'manufacturing',
-    title: 'Manufacturing',
+    title: 'Industry 5.0',
     description: 'Computer vision · Site cameras',
     href: '/solutions/manufacturing',
   },
   {
     id: 'finance',
-    title: 'Financial services',
+    title: 'Finance for business',
     description: 'AI assistants · Research assistant',
     href: '/solutions/financial-services',
   },
@@ -79,10 +79,6 @@ export default function IndustryTree() {
       <div className="b2b-container">
 
         <div className="home-tree-heading">
-          <p className="home-tree-eyebrow">
-            HOW IT FITS TOGETHER
-          </p>
-
           <h2 id="industry-tree-heading">
             One foundation, three industries
           </h2>

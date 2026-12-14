@@ -1,0 +1,252 @@
+/* Contact + Footer: "Floating Card" */
+.cf-stage {
+  padding: 24px 0 0;
+  background: linear-gradient(#fff 0 50%, #0f2a22 50%);
+}
+
+.cf-card {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  overflow: hidden;
+  border-radius: 26px;
+  background: #fff;
+  box-shadow: 0 40px 80px -40px rgba(11, 28, 23, .5), 0 0 0 1px rgba(18, 49, 61, .06);
+}
+
+.cf-left { padding: clamp(32px, 4vw, 52px); }
+
+.cf-eyebrow {
+  margin: 0;
+  color: #168395;
+  font: 600 11px/1.4 var(--wp-font-mono, ui-monospace, Consolas, monospace);
+  letter-spacing: 2.4px;
+  text-transform: uppercase;
+}
+
+.cf-stage .cf-heading {
+  margin: 14px 0 0;
+  color: var(--b2b-ink, #12313d);
+  font-size: clamp(34px, 3.6vw, 52px);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -.05em;
+}
+
+.cf-stage .cf-heading em {
+  color: #0b6b61;
+  font-family: inherit;
+  font-style: normal;
+  font-weight: inherit;
+}
+
+.cf-stage .cf-lead {
+  max-width: 470px;
+  margin: 16px 0 0;
+  color: var(--b2b-slate, #4b5c63);
+  font-size: 16.5px;
+  line-height: 1.6;
+}
+
+.cf-stage .cf-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 26px;
+  padding: 14px 22px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--b2b-ink, #12313d);
+  color: #fff;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background .2s;
+}
+
+.cf-stage .cf-cta:hover { background: #0b6b61; }
+
+.cf-right {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 10px;
+  padding: clamp(28px, 3.4vw, 44px);
+  background:
+    radial-gradient(70% 70% at 100% 0%, rgba(111, 211, 86, .22), transparent 70%),
+    linear-gradient(150deg, #123628, #0d241b);
+  color: #e8f1ec;
+}
+
+.cf-method {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+  border: 1px solid rgba(255, 255, 255, .1);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, .06);
+  color: inherit;
+  text-decoration: none;
+  transition: background .25s, border-color .25s, transform .25s;
+}
+
+.cf-method:hover {
+  border-color: rgba(111, 211, 86, .4);
+  background: rgba(255, 255, 255, .11);
+  transform: translateX(4px);
+}
+
+.cf-ic {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 11px;
+  background: rgba(111, 211, 86, .16);
+  color: #6fd356;
+}
+
+.cf-ico { width: 20px; height: 20px; flex: none; }
+.cf-arr-ico { width: 18px; height: 18px; }
+.cf-method small { display: block; color: #9fc3ad; font-size: 12.5px; }
+.cf-method b { display: block; margin-top: 2px; color: #fff; font-size: 16px; font-weight: 600; word-break: break-word; }
+.cf-arr { margin-left: auto; color: #6fd356; }
+
+.cf-inc {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 8px 0 0;
+  color: #a9cdb6;
+  font-size: 13px;
+}
+
+.cf-inc svg { flex: none; }
+
+/* footer */
+.cf-footer { background: #0f2a22; color: #c9d6d2; }
+
+.cf-footer-main {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) repeat(3, minmax(0, 1fr));
+  gap: 32px;
+  padding: 56px 0 36px;
+}
+
+.cf-brand { display: inline-flex; align-items: center; gap: 10px; color: #fff; text-decoration: none; }
+
+.cf-brand-logo {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  overflow: hidden;
+  border-radius: 9px;
+  background: #fff;
+}
+
+.cf-brand-logo img { width: 100%; height: 100%; object-fit: contain; }
+.cf-brand strong { display: block; color: #fff; font-size: 22px; letter-spacing: -.04em; line-height: 1; }
+.cf-brand small { display: block; margin-top: 5px; color: #8fb59f; font: 600 10px var(--wp-font-mono, ui-monospace, Consolas, monospace); letter-spacing: 2px; }
+.cf-tag { max-width: 280px; margin: 16px 0 0; color: #a9c4b5; font-size: 15px; line-height: 1.55; }
+
+.cf-col { display: flex; flex-direction: column; align-items: flex-start; }
+
+.cf-footer .cf-col h2 {
+  margin: 0 0 14px;
+  color: #8fb59f;
+  font: 600 11px var(--wp-font-mono, ui-monospace, Consolas, monospace);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.cf-footer .cf-col a,
+.cf-footer .cf-link-btn {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0;
+  padding: 5px 0;
+  border: 0;
+  background: none;
+  color: #dfe8e4;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 400;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+  transition: color .2s, transform .2s;
+}
+
+.cf-footer .cf-col a:hover,
+.cf-footer .cf-link-btn:hover { color: #6fd356; transform: translateX(3px); }
+
+.cf-footer-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 0 22px;
+  border-top: 1px solid rgba(255, 255, 255, .1);
+  color: #8fb59f;
+  font-size: 13px;
+}
+
+.cf-top {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 12px;
+  border: 1px solid rgba(255, 255, 255, .18);
+  border-radius: 999px;
+  background: transparent;
+  color: #dfe8e4;
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color .2s, color .2s;
+}
+
+.cf-top:hover { border-color: #6fd356; color: #6fd356; }
+
+.cf-stage a:focus-visible,
+.cf-stage button:focus-visible,
+.cf-footer a:focus-visible,
+.cf-footer button:focus-visible {
+  outline: 2px solid #6fd356;
+  outline-offset: 3px;
+}
+
+.cf-stage .cf-left a:focus-visible,
+.cf-stage .cf-left button:focus-visible { outline-color: #168395; }
+
+@media (prefers-reduced-motion: reduce) {
+  .cf-method, .cf-footer .cf-col a, .cf-footer .cf-link-btn { transition: none; }
+}
+
+@media (max-width: 980px) {
+  .cf-card { grid-template-columns: 1fr; }
+  .cf-footer-main { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .cf-footer-main > :first-child { grid-column: 1 / -1; }
+}
+
+@media (max-width: 760px) {
+  .cf-stage { padding-top: 12px; background: linear-gradient(#fff 0 30%, #0f2a22 30%); }
+  .cf-card { border-radius: 20px; }
+  .cf-left { padding: 28px 22px; }
+  .cf-right { padding: 20px 16px 22px; }
+  .cf-method { gap: 12px; padding: 12px 14px; }
+  .cf-method b { font-size: 15px; word-break: normal; }
+  .cf-arr { display: none; }
+  .cf-footer-main { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 20px; padding: 40px 0 28px; }
+  .cf-footer-main > :last-child { grid-column: 1 / -1; }
+}

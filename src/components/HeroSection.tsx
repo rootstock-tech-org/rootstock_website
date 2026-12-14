@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import PilotButton from './PilotButton';
-import DotGrid from './DotGrid';
+import DotPortrait from './DotPortrait';
 
 const ROTATE_MS = 3000;
 
@@ -51,17 +51,12 @@ export default function HeroSection() {
   return (
     <section
       id="home"
-      className="home-hero"
+      className="home-hero home-hero--portrait"
       aria-labelledby="home-hero-title"
     >
       {/* Decorative animated background */}
-      <div className="home-hero-background" aria-hidden="true">
-        <div className="home-hero-blob home-hero-blob-one" />
-        <div className="home-hero-blob home-hero-blob-two" />
-        <div className="home-hero-blob home-hero-blob-three" />
-
-        {/* Interactive dotted background */}
-        <DotGrid />
+      <div className="home-hero-background">
+        <DotPortrait />
       </div>
 
       <div className="b2b-container home-hero-grid">
@@ -100,9 +95,7 @@ export default function HeroSection() {
 
           {/* Supporting description */}
           <p className="home-hero-lead">
-            Camera intelligence, cost intelligence and digital
-            twins — bringing the power of AI to machines,
-            workplaces and everyday decisions.
+            Sight intelligence, business intelligence and generative digital twins — bringing the power of AI to machines, workplaces and everyday decisions.
           </p>
 
           {/* Primary actions */}
