@@ -1,10 +1,33 @@
-
-import Image from 'next/image';
-import type { CSSProperties } from 'react';
 import { clients, clientGroups } from '@/data/clients';
+import ClientsRail, { type RailItem } from './ClientsRail';
+
+const AREA = 5200;
+const MAX_H = 62;
+const MAX_W = 180;
+
+// Give every logo roughly the same visual area rather than the same box.
+function opticalSize(aspect: number) {
+  let h = Math.sqrt(AREA / aspect);
+  let w = h * aspect;
+  const k = Math.min(1, MAX_H / h, MAX_W / w);
+  h *= k;
+  w *= k;
+  return { width: Math.round(w), height: Math.round(h) };
+}
 
 export default function ClientsSection() {
-  const duration = clients.length * 3.6;
+  const items: RailItem[] = clients.map((client) => {
+    const sector =
+      clientGroups.find((g) => g.sector === client.sector)?.label ??
+      client.sector;
+    return {
+      name: client.name,
+      short: client.short,
+      logo: client.logo,
+      sector,
+      ...opticalSize(client.aspect),
+    };
+  });
 
   return (
     <section
@@ -13,64 +36,14 @@ export default function ClientsSection() {
       aria-labelledby="clients-heading"
     >
       <div className="b2b-container">
-
-        <div className="clients-heading-row">
-          <div className="clients-heading-copy">
-            <h2 id="clients-heading">
-              Selected clients &amp; collaborators
-            </h2>
-
-            <span
-              className="clients-heading-rule"
-              aria-hidden="true"
-            />
-
-            <p className="clients-subheading">
-              Across manufacturing, financial services and education
-            </p>
-          </div>
+        <div className="clients-head">
+          <small>Trusted by</small>
+          <h2 id="clients-heading">
+            Selected clients &amp; collaborators
+          </h2>
         </div>
 
-        <div
-          className="clients-marquee"
-          style={{
-            '--clients-duration': `${duration}s`,
-          } as CSSProperties}
-        >
-          <div className="clients-marquee-track">
-            {[0, 1].map(copy => (
-              <ul
-                key={copy}
-                className={`clients-marquee-list${copy === 1 ? ' is-duplicate' : ''}`}
-                aria-hidden={copy === 1 ? true : undefined}
-                aria-label={copy === 0 ? 'Clients and collaborators' : undefined}
-              >
-                {clients.map(client => {
-                  const sector = clientGroups.find(
-                    group => group.sector === client.sector
-                  )?.label;
-
-                  return (
-                    <li
-                      key={client.name}
-                      className="clients-logo-tile"
-                      title={`${client.name} — ${sector ?? client.sector}`}
-                    >
-                      <Image
-                        src={client.logo}
-                        alt={copy === 0 ? client.name : ''}
-                        width={140}
-                        height={56}
-                        loading="lazy"
-                      />
-                    </li>
-                  );
-                })}
-              </ul>
-            ))}
-          </div>
-        </div>
-
+        <ClientsRail items={items} />
       </div>
     </section>
   );

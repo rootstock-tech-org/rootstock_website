@@ -1,618 +1,333 @@
-
 /* =========================================
-   OUR WORK — NATIVE PINNED SCROLL
+   ROOTSTOCK — OUR SOLUTIONS
    ========================================= */
 
 .work-pinned {
-  --header-h: 80px;
-  --wp-progress: 0;
-  --wp-ink: #12291f;
-  --wp-accent: #2f6b4a;
-  --wp-mint: #e3f1e6;
-  --wp-border: #dbe8de;
-  --wp-background: #f6faf5;
-  --wp-muted: #4a5a52;
-  --wp-transition: 500ms;
-
-  position: relative;
-  color: var(--wp-ink);
-  background: #ffffff;
-  border: 0;
+  --wp-dark:#0b100e;
+  --wp-white:#ffffff;
+  --wp-accent:#6fd356;
+  --wp-ink:#14201a;
+  --wp-muted:#a9b3ad;
+  --wp-description:#526058;
+  --wp-header-height:64px;
+  --wp-content-width:1280px;
+  --wp-overlap:17%;
+  position:relative;
+  width:100%;
+  height:var(--wp-scroll-length,300svh);
+  margin:0;
+  padding:0;
+  background:#ffffff;
+  color:#14201a;
+  font-family:var(--wp-font-inter),Arial,sans-serif;
+  font-size:15px;
+  line-height:1.5;
 }
 
-/* Prevent ancestor overflow from breaking sticky positioning */
+.work-pinned *, .work-pinned *::before, .work-pinned *::after { box-sizing:border-box; }
 
-html:has(.work-pinned),
-body:has(.work-pinned) {
-  overflow-x: clip;
-  overflow-y: visible;
-}
+/* =========================================
+   STICKY SCROLLING
+   ========================================= */
 
-.home-page:has(.work-pinned),
-.home-page main:has(.work-pinned) {
-  overflow-x: clip;
-  overflow-y: visible;
-}
+html:has(.work-pinned), body:has(.work-pinned) { overflow-x:clip; overflow-y:visible; }
 
-/* Default stacked layout */
+.home-page:has(.work-pinned), .home-page main:has(.work-pinned) { overflow-x:clip; overflow-y:visible; }
 
-.wp-sticky {
-  position: relative;
-  padding: 80px 0;
-}
+.home-page .work-pinned .wp-sticky, .work-pinned .wp-sticky { position:sticky; top:0; width:100%; height:100svh; min-height:0; overflow:hidden; background:#ffffff; }
 
-.wp-layout {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 36px;
-}
+/* =========================================
+   MAIN LAYOUT
+   ========================================= */
 
-.wp-sidebar {
-  min-width: 0;
-}
+.home-page .work-pinned .wp-layout, .work-pinned .wp-layout { position:relative; isolation:isolate; display:flex; align-items:stretch; justify-content:center; width:100%; height:100%; min-height:0; margin:0; padding:calc(var(--wp-header-height) + 10px) 0 16px; }
 
-.wp-eyebrow {
-  margin: 0 0 16px;
-  color: var(--wp-accent);
-  font-family: var(--font-departure-mono), monospace;
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  line-height: 1.5;
-}
+.home-page .work-pinned .wp-container, .work-pinned .wp-container { position:relative; display:grid; grid-template-columns:minmax(0,1fr); grid-template-rows:auto minmax(0,1fr) auto; align-content:stretch; align-items:stretch; gap:12px; width:calc(100% - 280px); max-width:var(--wp-content-width); height:100%; min-width:0; min-height:0; margin:0 auto; padding:0; }
 
-.wp-sidebar h2 {
-  margin: 0;
-  color: var(--wp-ink);
-  font-size: clamp(30px, 2.8vw, 42px);
-  font-weight: 700;
-  letter-spacing: -0.055em;
-  line-height: 1.12;
-  text-wrap: balance;
+/* =========================================
+   SINGLE LINE HEADING
+   ========================================= */
+
+.home-page .work-pinned .wp-heading, .work-pinned .wp-heading { position:relative; display:block; width:100%; min-width:0; height:auto; margin:0; padding:0; }
+
+.home-page .work-pinned .wp-heading-copy, .work-pinned .wp-heading-copy { display:block; width:100%; max-width:none; min-width:0; margin:0; padding:0; }
+
+.home-page .work-pinned .wp-eyebrow, .work-pinned .wp-eyebrow { margin:0 0 6px; padding:0; color:#6fd356; font-family:var(--wp-font-mono),monospace; font-size:11px; font-weight:600; letter-spacing:2.5px; line-height:1.4; }
+
+.home-page .work-pinned .wp-heading h2, .work-pinned .wp-heading h2 { display:block; width:100%; max-width:none; margin:0; padding:0; color:#ffffff; font-family:var(--wp-font-inter),Arial,sans-serif; font-size:36px; font-weight:700; line-height:1.1; letter-spacing:-1.2px; white-space:nowrap; text-wrap:nowrap; }
+
+.home-page .work-pinned .wp-heading-description, .work-pinned .wp-heading-description { display:none; }
+
+/* =========================================
+   PRODUCT SHOWCASE
+   ========================================= */
+
+.home-page .work-pinned .wp-showcase, .work-pinned .wp-showcase { position:relative; display:flex; align-items:center; justify-content:center; width:100%; height:100%; min-width:0; min-height:0; margin:0; padding:0; border:0; background:transparent; box-shadow:none; container-type:size; }
+
+/* =========================================
+   BLACK / WHITE BACKGROUND
+   ========================================= */
+
+.home-page .work-pinned .wp-showcase::before, .work-pinned .wp-showcase::before { content:""; position:absolute; z-index:-1; display:block; top:-100svh; bottom:var(--wp-overlap); left:50%; width:100vw; background:#0b100e; transform:translateX(-50%); pointer-events:none; }
+
+.home-page .work-pinned .wp-showcase::after, .work-pinned .wp-showcase::after { content:none; display:none; }
+
+/* =========================================
+   LARGE VIDEO FRAME
+   ========================================= */
+
+.home-page .work-pinned .wp-product-frame, .work-pinned .wp-product-frame { position:relative; isolation:isolate; display:block; flex:none; width:min(100cqw,calc(100cqh * 16 / 9)); height:auto; min-width:0; min-height:0; max-width:1280px; max-height:100%; aspect-ratio:16 / 9; margin:0 auto; padding:0; overflow:hidden; border:0; border-radius:16px; background:transparent; box-shadow:0 24px 45px rgba(11,16,14,.25),0 0 65px rgba(67,108,52,.12); }
+
+/* =========================================
+   VIDEO AND IMAGE
+   ========================================= */
+
+.home-page .work-pinned .wp-media-video, .home-page .work-pinned .wp-media-image, .work-pinned .wp-media-video, .work-pinned .wp-media-image { position:absolute; inset:0; display:block; width:100%; height:100%; max-width:none; max-height:none; margin:0; padding:0; border:0; border-radius:0; background:transparent; object-fit:contain; object-position:center; }
+
+/* =========================================
+   MEDIA PLACEHOLDER
+   ========================================= */
+
+.home-page .work-pinned .wp-media-placeholder, .work-pinned .wp-media-placeholder { position:absolute; inset:0; display:grid; place-items:center; width:100%; height:100%; margin:0; padding:20px; border:0; border-radius:0; background:#171e1a; color:#a9b3ad; font-size:14px; font-weight:400; line-height:1.5; text-align:center; box-shadow:none; }
+
+.work-pinned .wp-media-placeholder::before, .work-pinned .wp-media-placeholder::after { display:none; content:none; }
+
+/* =========================================
+   MEDIA CROSSFADE
+   ========================================= */
+
+.work-pinned .wp-media-layer { position:absolute; inset:0; z-index:0; opacity:0; visibility:hidden; pointer-events:none; transition:opacity 350ms ease,visibility 0ms linear 350ms; }
+
+.work-pinned .wp-media-layer.is-active { z-index:1; opacity:1; visibility:visible; pointer-events:auto; transition:opacity 350ms ease,visibility 0ms; }
+
+/* =========================================
+   LEFT PROGRESS NAVIGATION
+   ========================================= */
+
+.home-page .work-pinned .wp-progress-nav, .work-pinned .wp-progress-nav { position:absolute; z-index:10; top:42%; right:calc(100% + 14px); left:auto; display:flex; flex-direction:column; align-items:flex-start; gap:10px; width:112px; margin:0; padding:0; transform:translateY(-50%); }
+
+.home-page .work-pinned .wp-progress-button, .work-pinned .wp-progress-button { display:flex; align-items:center; justify-content:flex-start; gap:9px; width:100%; min-width:24px; min-height:30px; margin:0; padding:0; border:0; border-radius:4px; background:transparent; color:#ffffff; box-shadow:none; cursor:pointer; text-align:left; }
+
+.work-pinned .wp-progress-dot-wrap { display:grid; place-items:center; flex-shrink:0; width:14px; height:16px; }
+
+.work-pinned .wp-progress-dot { display:block; width:8px; height:8px; border:1px solid #7d8a83; border-radius:50%; background:transparent; transition:width 200ms ease,height 200ms ease,background 200ms ease,border-color 200ms ease; }
+
+.work-pinned .wp-progress-button.is-active .wp-progress-dot { width:13px; height:13px; border-color:#6fd356; background:#6fd356; }
+
+.work-pinned .wp-progress-button:hover .wp-progress-dot { border-color:#6fd356; }
+
+.home-page .work-pinned .wp-progress-label, .work-pinned .wp-progress-label { display:none; color:#ffffff; font-family:var(--wp-font-mono),monospace; font-size:11px; font-weight:600; line-height:1.4; white-space:normal; }
+
+.work-pinned .wp-progress-button.is-active .wp-progress-label { display:block; }
+
+/* =========================================
+   WHITE PRODUCT INFORMATION
+   ========================================= */
+
+.home-page .work-pinned .wp-info-stage, .work-pinned .wp-info-stage { position:relative; z-index:2; display:grid; grid-template-columns:minmax(0,1fr); grid-template-rows:auto; align-items:stretch; width:100%; height:auto; min-width:0; min-height:0; margin:0; padding:0; background:transparent; }
+
+.home-page .work-pinned .wp-product-info, .work-pinned .wp-product-info { grid-area:1 / 1; display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:stretch; gap:28px; width:100%; min-width:0; margin:0; padding:0; opacity:0; visibility:hidden; pointer-events:none; transition:opacity 250ms ease,visibility 0ms linear 250ms; }
+
+.work-pinned .wp-product-info.is-active { opacity:1; visibility:visible; pointer-events:auto; transition:opacity 250ms ease,visibility 0ms; }
+
+/* =========================================
+   PRODUCT COPY
+   ========================================= */
+
+.home-page .work-pinned .wp-product-copy, .work-pinned .wp-product-copy { width:100%; min-width:0; max-width:760px; margin:0; padding:0; }
+
+.home-page .work-pinned .wp-product-title-row, .work-pinned .wp-product-title-row { display:flex; flex-direction:row; align-items:center; justify-content:flex-start; flex-wrap:wrap; gap:12px; width:100%; margin:0 0 6px; padding:0; }
+
+/* =========================================
+   INDUSTRY TAG
+   ========================================= */
+
+.home-page .work-pinned .wp-product-tag, .work-pinned .wp-product-tag { display:inline-flex; align-items:center; justify-content:center; flex-shrink:0; width:fit-content; margin:0; padding:5px 10px; border:0; border-radius:5px; background:#e5f2df; color:#2e6b1e; font-family:var(--wp-font-mono),monospace; font-size:11px; font-weight:600; letter-spacing:.7px; line-height:1.3; white-space:nowrap; text-transform:uppercase; }
+
+/* =========================================
+   PRODUCT NAME
+   ========================================= */
+
+.home-page .work-pinned .wp-product-copy h3, .work-pinned .wp-product-copy h3 { width:auto; max-width:none; margin:0; padding:0; color:#14201a; font-family:var(--wp-font-inter),Arial,sans-serif; font-size:30px; font-weight:700; line-height:1.1; letter-spacing:-1px; white-space:nowrap; }
+
+/* =========================================
+   PRODUCT DESCRIPTION
+   ========================================= */
+
+.home-page .work-pinned .wp-product-copy p, .work-pinned .wp-product-copy p { width:100%; max-width:760px; margin:0; padding:0; color:#526058; font-family:var(--wp-font-inter),Arial,sans-serif; font-size:14px; font-weight:400; line-height:1.45; overflow-wrap:break-word; }
+
+/* =========================================
+   COUNTER AND CTA
+   ========================================= */
+
+.home-page .work-pinned .wp-product-actions, .work-pinned .wp-product-actions { display:flex; flex-direction:column; align-items:flex-end; justify-content:space-between; gap:8px; width:auto; min-width:0; margin:0; padding:0; }
+
+.home-page .work-pinned .wp-counter, .work-pinned .wp-counter { display:block; flex-shrink:0; margin:0; padding:0; color:#526058; font-family:var(--wp-font-mono),monospace; font-size:12px; font-weight:400; font-variant-numeric:tabular-nums; letter-spacing:1.5px; line-height:1.4; white-space:nowrap; }
+
+/* =========================================
+   EXPLORE PRODUCTS BUTTON
+   ========================================= */
+
+.home-page .work-pinned .wp-industry-cta, .work-pinned .wp-industry-cta { display:inline-flex; align-items:center; justify-content:space-between; gap:12px; width:fit-content; max-width:100%; min-height:40px; height:auto; margin:0; padding:11px 18px; border:1px solid #14201a; border-radius:8px; background:#14201a; color:#ffffff; box-shadow:none; font-family:var(--wp-font-inter),Arial,sans-serif; font-size:14px; font-weight:600; line-height:1.3; text-decoration:none; white-space:nowrap; transition:background 200ms ease,border-color 200ms ease,color 200ms ease; }
+
+.home-page .work-pinned .wp-industry-cta:hover, .work-pinned .wp-industry-cta:hover { border-color:#2e6b1e; background:#2e6b1e; color:#ffffff; }
+
+.work-pinned .wp-industry-cta span { display:inline-block; flex-shrink:0; font-size:16px; line-height:1; transition:transform 200ms ease; }
+
+.work-pinned .wp-industry-cta:hover span { transform:translate(2px,-2px); }
+
+/* =========================================
+   REMOVE SCROLL CONTROLS
+   ========================================= */
+
+.home-page .work-pinned .wp-bottom-controls, .work-pinned .wp-bottom-controls, .work-pinned .wp-scroll-hint, .work-pinned .wp-skip-button { display:none; }
+
+/* =========================================
+   ACCESSIBILITY
+   ========================================= */
+
+.home-page .work-pinned .wp-progress-button:focus-visible, .work-pinned .wp-progress-button:focus-visible, .home-page .work-pinned .wp-industry-cta:focus-visible, .work-pinned .wp-industry-cta:focus-visible { outline:2px solid #6fd356; outline-offset:4px; }
+
+.work-pinned .wp-sr-only { position:absolute; width:1px; height:1px; margin:-1px; padding:0; overflow:hidden; clip-path:inset(50%); white-space:nowrap; border:0; }
+
+/* =========================================
+   LARGE DESKTOP
+   ========================================= */
+
+@media (min-width:1600px) and (min-height:850px) {
+
+  .home-page .work-pinned .wp-container, .work-pinned .wp-container { gap:16px; }
+
+  .home-page .work-pinned .wp-heading h2, .work-pinned .wp-heading h2 { font-size:42px; }
+
+  .home-page .work-pinned .wp-product-copy h3, .work-pinned .wp-product-copy h3 { font-size:34px; }
+
+  .home-page .work-pinned .wp-product-copy p, .work-pinned .wp-product-copy p { font-size:15px; }
+
 }
 
 /* =========================================
-   CATEGORY NAVIGATION
+   SMALL DESKTOP
    ========================================= */
 
-.wp-progress-nav {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  margin-top: 30px;
-  padding-left: 20px;
-}
+@media (min-width:900px) and (max-width:1350px) {
 
-.wp-progress-track {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 0;
-  width: 2px;
-  border-radius: 999px;
-  background: var(--wp-border);
-}
+  .home-page .work-pinned .wp-container, .work-pinned .wp-container { width:calc(100% - 250px); gap:10px; }
 
-.wp-progress-fill {
-  width: 100%;
-  height: 100%;
-  border-radius: inherit;
-  background: var(--wp-ink);
-  transform-origin: top;
-  transform: scaleY(var(--wp-progress));
-}
+  .home-page .work-pinned .wp-heading h2, .work-pinned .wp-heading h2 { font-size:32px; }
 
-.wp-project-button {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  min-height: 44px;
-  padding: 8px 5px;
-  border: 0;
-  border-radius: 4px;
-  background: transparent;
-  color: var(--wp-muted);
-  font-family: inherit;
-  font-size: 15px;
-  font-weight: 500;
-  text-align: left;
-  cursor: pointer;
-  transition: color 200ms ease;
-}
+  .home-page .work-pinned .wp-product-copy h3, .work-pinned .wp-product-copy h3 { font-size:27px; }
 
-.wp-project-button:hover {
-  color: var(--wp-ink);
-}
+  .home-page .work-pinned .wp-product-info, .work-pinned .wp-product-info { gap:18px; }
 
-.wp-project-button.is-active {
-  color: var(--wp-ink);
-  font-weight: 700;
-}
+  .home-page .work-pinned .wp-progress-nav, .work-pinned .wp-progress-nav { right:calc(100% + 10px); width:105px; }
 
-.wp-project-number {
-  flex-shrink: 0;
-  font-family: var(--font-departure-mono), monospace;
-  font-size: 11px;
-}
+  .home-page .work-pinned .wp-industry-cta, .work-pinned .wp-industry-cta { font-size:12px; padding:10px 14px; }
 
-.wp-project-button:focus-visible,
-.wp-skip-link:focus-visible,
-.wp-product-tab:focus-visible {
-  outline: 2px solid var(--wp-accent);
-  outline-offset: 4px;
-}
-
-/* Sidebar footer */
-
-.wp-sidebar-footer {
-  margin-top: 28px;
-}
-
-.wp-scroll-status {
-  display: none;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  color: var(--wp-muted);
-  font-size: 12px;
-}
-
-.wp-counter {
-  color: var(--wp-ink);
-  font-family: var(--font-departure-mono), monospace;
-  font-size: 11px;
-  white-space: nowrap;
-}
-
-.wp-skip-link {
-  display: inline-block;
-  margin-top: 16px;
-  color: var(--wp-accent);
-  font-size: 12px;
-  font-weight: 600;
-  text-decoration: underline;
-  text-underline-offset: 4px;
 }
 
 /* =========================================
-   PROJECT CARDS
+   SHORT DESKTOP
    ========================================= */
 
-.wp-stage {
-  position: relative;
-  display: grid;
-  gap: 28px;
-  min-width: 0;
-}
+@media (min-width:900px) and (max-height:750px) {
 
-.wp-project-panel {
-  min-width: 0;
-}
+  .home-page .work-pinned .wp-layout, .work-pinned .wp-layout { padding-top:calc(var(--wp-header-height) + 8px); padding-bottom:12px; }
 
-.wp-card {
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-  min-width: 0;
-  border: 1px solid var(--wp-border);
-  border-radius: 20px;
-  background: #ffffff;
-  box-shadow:
-    0 18px 45px rgba(18, 41, 31, 0.07),
-    0 3px 8px rgba(18, 41, 31, 0.03);
-}
+  .home-page .work-pinned .wp-container, .work-pinned .wp-container { gap:8px; }
 
-.wp-card-media {
-  position: relative;
-  display: grid;
-  place-items: center;
-  min-height: 0;
-  aspect-ratio: 16 / 10;
-  overflow: hidden;
-  background: #f6faf5;
-}
+  .home-page .work-pinned .wp-heading h2, .work-pinned .wp-heading h2 { font-size:30px; }
 
-.wp-media-image,
-.wp-media-video {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  object-position: center;
-}
+  .home-page .work-pinned .wp-eyebrow, .work-pinned .wp-eyebrow { margin-bottom:4px; }
 
-.wp-media-video {
-  position: absolute;
-  inset: 0;
-}
+  .home-page .work-pinned .wp-product-copy h3, .work-pinned .wp-product-copy h3 { font-size:25px; }
 
-.wp-media-placeholder {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
-  padding: 20px;
-  color: var(--wp-muted);
-  font-size: 13px;
-  text-align: center;
-}
+  .home-page .work-pinned .wp-product-copy p, .work-pinned .wp-product-copy p { font-size:13px; line-height:1.4; }
 
-.wp-placeholder-icon {
-  color: var(--wp-accent);
+  .home-page .work-pinned .wp-product-title-row, .work-pinned .wp-product-title-row { margin-bottom:4px; gap:8px; }
+
 }
 
 /* =========================================
-   PRODUCT SELECTION BUTTONS
+   TABLET AND MOBILE
    ========================================= */
 
-.wp-product-tabs {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  flex-shrink: 0;
-  gap: 5px;
-  padding: 14px clamp(18px, 2vw, 30px) 0;
-}
+@media (max-width:899px) {
 
-.wp-product-tab {
-  appearance: none;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  border: 1px solid var(--wp-border);
-  border-radius: 6px;
-  padding: 6px 8px;
-  background: #ffffff;
-  color: var(--wp-muted);
-  font-family: inherit;
-  font-size: 12px;
-  font-weight: 600;
-  line-height: 1.3;
-  white-space: nowrap;
-  cursor: pointer;
-  transition:
-    background 180ms ease,
-    color 180ms ease,
-    border-color 180ms ease;
-}
+  .home-page .work-pinned .wp-layout, .work-pinned .wp-layout { padding:calc(var(--wp-header-height) + 12px) 24px 16px; }
 
-.wp-product-tab:hover {
-  background: var(--wp-mint);
-  color: var(--wp-ink);
-}
+  .home-page .work-pinned .wp-container, .work-pinned .wp-container { width:100%; max-width:760px; gap:12px; }
 
-.wp-product-tab.is-selected {
-  background: var(--wp-ink);
-  border-color: var(--wp-ink);
-  color: #ffffff;
+  .home-page .work-pinned .wp-heading h2, .work-pinned .wp-heading h2 { font-size:30px; white-space:normal; text-wrap:balance; letter-spacing:-1px; }
+
+  .home-page .work-pinned .wp-eyebrow, .work-pinned .wp-eyebrow { font-size:10px; margin-bottom:6px; }
+
+  .home-page .work-pinned .wp-showcase, .work-pinned .wp-showcase { display:grid; grid-template-columns:minmax(0,1fr); grid-template-rows:28px minmax(0,1fr); gap:8px; align-items:center; justify-items:center; }
+
+  .home-page .work-pinned .wp-showcase::before, .work-pinned .wp-showcase::before { bottom:calc((100% - 36px) * .17); }
+
+  .home-page .work-pinned .wp-progress-nav, .work-pinned .wp-progress-nav { position:relative; top:auto; right:auto; left:auto; display:flex; flex-direction:row; align-items:center; justify-content:flex-start; gap:12px; width:100%; transform:none; }
+
+  .home-page .work-pinned .wp-progress-button, .work-pinned .wp-progress-button { width:auto; min-height:26px; gap:7px; }
+
+  .home-page .work-pinned .wp-product-frame, .work-pinned .wp-product-frame { width:min(100cqw,calc(max(0px,100cqh - 36px) * 16 / 9)); height:auto; max-width:100%; max-height:100%; aspect-ratio:16 / 9; border-radius:12px; }
+
+  .home-page .work-pinned .wp-product-info, .work-pinned .wp-product-info { grid-template-columns:minmax(0,1fr); gap:12px; }
+
+  .home-page .work-pinned .wp-product-copy, .work-pinned .wp-product-copy { max-width:none; }
+
+  .home-page .work-pinned .wp-product-title-row, .work-pinned .wp-product-title-row { flex-wrap:wrap; gap:8px; }
+
+  .home-page .work-pinned .wp-product-copy h3, .work-pinned .wp-product-copy h3 { font-size:25px; white-space:normal; }
+
+  .home-page .work-pinned .wp-product-copy p, .work-pinned .wp-product-copy p { font-size:13px; }
+
+  .home-page .work-pinned .wp-product-actions, .work-pinned .wp-product-actions { flex-direction:row; align-items:center; justify-content:space-between; gap:12px; }
+
+  .home-page .work-pinned .wp-industry-cta, .work-pinned .wp-industry-cta { font-size:12px; padding:10px 14px; white-space:normal; }
+
 }
 
 /* =========================================
-   PRODUCT INFORMATION
+   SMALL MOBILE
    ========================================= */
 
-.wp-card-info {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: center;
-  gap: 24px;
-  padding: clamp(18px, 2vw, 30px);
-}
+@media (max-width:480px) {
 
-.wp-card-info-full {
-  grid-template-columns: minmax(0, 1fr);
-}
+  .home-page .work-pinned .wp-layout, .work-pinned .wp-layout { padding-inline:16px; }
 
-.wp-product-tabs + .wp-card-info {
-  padding-top: 16px;
-}
+  .home-page .work-pinned .wp-container, .work-pinned .wp-container { gap:10px; }
 
-.wp-card-copy {
-  min-width: 0;
-}
+  .home-page .work-pinned .wp-heading h2, .work-pinned .wp-heading h2 { font-size:25px; }
 
-.wp-card-tag {
-  display: inline-block;
-  padding: 5px 9px;
-  border-radius: 5px;
-  background: var(--wp-mint);
-  color: var(--wp-accent);
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-}
+  .home-page .work-pinned .wp-product-copy h3, .work-pinned .wp-product-copy h3 { font-size:23px; }
 
-.wp-card-copy h3 {
-  margin: 10px 0 5px;
-  color: var(--wp-ink);
-  font-size: clamp(20px, 2.1vw, 30px);
-  font-weight: 700;
-  letter-spacing: -0.035em;
-  line-height: 1.2;
-  overflow-wrap: anywhere;
-}
+  .home-page .work-pinned .wp-product-copy p, .work-pinned .wp-product-copy p { font-size:12px; }
 
-.wp-card-copy p {
-  margin: 0;
-  color: var(--wp-muted);
-  font-size: 14px;
-  line-height: 1.5;
-  overflow-wrap: anywhere;
-}
+  .home-page .work-pinned .wp-product-frame, .work-pinned .wp-product-frame { border-radius:10px; }
 
-.wp-card-result {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 3px;
-  max-width: 220px;
-  text-align: right;
-}
+  .home-page .work-pinned .wp-product-tag, .work-pinned .wp-product-tag { font-size:10px; }
 
-.wp-card-result strong {
-  color: var(--wp-ink);
-  font-size: clamp(25px, 3vw, 42px);
-  font-weight: 700;
-  letter-spacing: -0.055em;
-  line-height: 1.1;
-  overflow-wrap: anywhere;
-}
-
-.wp-metric-label {
-  color: var(--wp-muted);
-  font-size: 11px;
-}
-
-.wp-client-name {
-  margin-top: 4px;
-  color: var(--wp-accent);
-  font-size: 12px;
-  font-weight: 600;
-}
-
-/* Screen-reader-only content */
-
-.wp-sr-only {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
-  border: 0;
 }
 
 /* =========================================
-   DESKTOP PINNED MODE
+   VERY SHORT VIEWPORT
    ========================================= */
 
-@media
-  (min-width: 768px)
-  and (min-height: 600px)
-  and (prefers-reduced-motion: no-preference) {
+@media (max-height:550px) {
 
-  .work-pinned.is-pinned {
-    height: var(--wp-scroll-length);
-  }
+  .home-page .work-pinned .wp-sticky, .work-pinned .wp-sticky { height:600px; }
 
-  .is-pinned .wp-sticky {
-    position: sticky;
-    top: var(--header-h);
-    height: calc(100vh - var(--header-h));
-    display: flex;
-    align-items: center;
-    padding: 24px 0;
-  }
-
-  .is-pinned .wp-layout {
-    grid-template-columns:
-      clamp(220px, 24vw, 300px)
-      minmax(0, 1fr);
-
-    align-items: center;
-    gap: clamp(24px, 4vw, 64px);
-  }
-
-  .is-pinned .wp-sidebar {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-  }
-
-  .is-pinned .wp-progress-nav {
-    margin-top: clamp(20px, 4vh, 44px);
-  }
-
-  .is-pinned .wp-sidebar-footer {
-    margin-top: clamp(20px, 4vh, 42px);
-  }
-
-  .is-pinned .wp-scroll-status {
-    display: flex;
-  }
-
-  .is-pinned .wp-stage {
-    display: block;
-    height: min(
-      640px,
-      calc(100vh - var(--header-h) - 64px)
-    );
-    overflow: clip;
-    isolation: isolate;
-  }
-
-  .is-pinned .wp-project-panel {
-    position: absolute;
-    inset: 0 0 30px;
-    opacity: 0;
-    pointer-events: none;
-
-    transition:
-      transform var(--wp-transition) ease-out,
-      opacity var(--wp-transition) ease-out;
-  }
-
-  .is-pinned .wp-card {
-    height: 100%;
-  }
-
-  .is-pinned .wp-card-media {
-    flex: 1 1 0;
-    aspect-ratio: auto;
-  }
-
-  .is-pinned .wp-card-info {
-    flex-shrink: 0;
-  }
-
-  /* Previous card exits upwards */
-
-  .is-pinned .wp-project-panel[data-position="previous"] {
-    z-index: 3;
-    opacity: 0;
-    transform: translateY(-110%) scale(0.98);
-  }
-
-  /* Active card */
-
-  .is-pinned .wp-project-panel[data-position="active"] {
-    z-index: 2;
-    opacity: 1;
-    transform: translateY(0) scale(1);
-    pointer-events: auto;
-  }
-
-  /* Next card peeks out from the bottom */
-
-  .is-pinned .wp-project-panel[data-position="next"] {
-    z-index: 1;
-    opacity: 0.55;
-    transform: translateY(34px) scale(0.96);
-  }
-
-  /* Remaining cards */
-
-  .is-pinned .wp-project-panel[data-position="upcoming"] {
-    z-index: 0;
-    opacity: 0;
-    transform: translateY(110%) scale(0.96);
-  }
-}
-
-/* =========================================
-   COMPACT DESKTOP SCREENS
-   ========================================= */
-
-@media (min-width: 768px) and (max-height: 720px) {
-  .wp-sidebar h2 {
-    font-size: clamp(28px, 3vw, 38px);
-  }
-
-  .wp-project-button {
-    min-height: 38px;
-    font-size: 14px;
-  }
-
-  .wp-card-info {
-    padding: 16px 20px;
-  }
-
-  .wp-product-tabs {
-    padding: 10px 20px 0;
-    gap: 5px;
-  }
-
-  .wp-product-tab {
-    padding: 5px 9px;
-    font-size: 11px;
-  }
-
-  .wp-product-tabs + .wp-card-info {
-    padding-top: 12px;
-  }
-}
-
-/* =========================================
-   MOBILE AND STACKED LAYOUT
-   ========================================= */
-
-@media (max-width: 767px), (max-height: 599px) {
-  .wp-sticky {
-    padding: 60px 0;
-  }
-
-  .wp-progress-nav {
-    display: none;
-  }
-
-  .wp-sidebar-footer {
-    margin-top: 8px;
-  }
-
-  .wp-card {
-    border-radius: 16px;
-  }
-
-  .wp-product-tabs {
-    padding: 14px 18px 0;
-  }
-}
-
-@media (max-width: 480px) {
-  .wp-card-info {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 18px;
-  }
-
-  .wp-card-result {
-    align-items: flex-start;
-    text-align: left;
-  }
-
-  .wp-card-result strong {
-    font-size: 28px;
-  }
-
-  .wp-product-tabs {
-    gap: 6px;
-  }
-
-  .wp-product-tab {
-    padding: 6px 10px;
-    font-size: 11px;
-  }
 }
 
 /* =========================================
    REDUCED MOTION
    ========================================= */
 
-@media (prefers-reduced-motion: reduce) {
-  .work-pinned {
-    height: auto;
-  }
+@media (prefers-reduced-motion:reduce) {
 
-  .wp-sticky {
-    position: relative;
-    height: auto;
-  }
+  .work-pinned .wp-media-layer, .work-pinned .wp-media-layer.is-active, .work-pinned .wp-product-info, .work-pinned .wp-product-info.is-active, .work-pinned .wp-progress-dot, .work-pinned .wp-industry-cta, .work-pinned .wp-industry-cta span { transition:none; }
 
-  .wp-project-panel,
-  .wp-project-button,
-  .wp-product-tab {
-    transition: none;
-  }
+  .work-pinned .wp-industry-cta:hover span { transform:none; }
 
-  .wp-progress-nav {
-    display: none;
-  }
-
-  html:has(.work-pinned) {
-    scroll-behavior: auto;
-  }
 }

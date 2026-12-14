@@ -7,12 +7,13 @@ export async function POST(request: NextRequest) {
 
     const name = formData.get('name') as string;
     const email = formData.get('email') as string;
+    const phone = ((formData.get('phone') as string) || '').trim();
     const role = formData.get('role') as string;
     const type = formData.get('type') as string;
     const resume = formData.get('resume') as File | null;
 
     // Validate input
-    if (!name || !email || !role || !type) {
+    if (!name || !email || !phone || !role || !type) {
       return NextResponse.json(
         { error: 'Missing required fields' },
         { status: 400 }
@@ -28,10 +29,18 @@ export async function POST(request: NextRequest) {
       );
     }
 
+    if (!/^\+?[0-9][0-9\s()-]{6,18}$/.test(phone)) {
+      return NextResponse.json(
+        { error: 'Invalid phone number' },
+        { status: 400 }
+      );
+    }
+
     const settings = getMailSettings();
     const transporter = createMailTransport(settings);
     const safeName = escapeEmailHtml(name);
     const safeEmail = escapeEmailHtml(email);
+    const safePhone = escapeEmailHtml(phone);
     const safeRole = escapeEmailHtml(role);
     const safeType = escapeEmailHtml(type);
     const safeResumeName = resume ? escapeEmailHtml(resume.name) : '';
@@ -60,6 +69,7 @@ export async function POST(request: NextRequest) {
           <div style="background-color: #f5f5f5; padding: 20px; border-radius: 8px; margin: 20px 0;">
             <p><strong>Applicant Name:</strong> ${safeName}</p>
             <p><strong>Email:</strong> ${safeEmail}</p>
+            <p><strong>Phone:</strong> ${safePhone}</p>
             <p><strong>Position:</strong> ${safeRole}</p>
             <p><strong>Type:</strong> ${safeType}</p>
             ${resume ? `<p><strong>Resume:</strong> ${safeResumeName} (attached)</p>` : '<p><strong>Resume:</strong> Not provided</p>'}

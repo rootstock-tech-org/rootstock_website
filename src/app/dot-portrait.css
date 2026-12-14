@@ -1,0 +1,142 @@
+.dot-portrait-canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  pointer-events: none;
+}
+
+.dot-portrait-hint {
+  position: absolute;
+  top: 20px;
+  right: 24px;
+  margin: 0;
+  padding: 4px 8px;
+  background: rgba(255, 255, 255, 0.85);
+  color: #5f7d68;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11px;
+  font-weight: 600;
+  pointer-events: none;
+}
+
+.dot-portrait-pill {
+  position: absolute;
+  right: 24px;
+  bottom: 24px;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  max-width: calc(100% - 48px);
+  padding: 6px;
+  border: 1px solid rgba(20, 41, 30, 0.12);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 8px 24px rgba(20, 41, 30, 0.1);
+  color: #14291e;
+  font-size: 13px;
+  font-weight: 600;
+  pointer-events: auto;
+}
+
+.dot-portrait-pill span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.dot-portrait-pill button {
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: 50%;
+  background: #193c29;
+  color: #fff;
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.dot-portrait-pill button:hover {
+  background: #28543a;
+}
+
+/* Hero layout */
+.home-page .home-hero--portrait {
+  position: relative;
+  overflow: hidden;
+  touch-action: pan-y;
+  min-height: calc(100svh - var(--rs-header-height, 64px));
+}
+
+.home-hero--portrait .home-hero-background {
+  z-index: 0;
+}
+
+.home-hero--portrait .home-hero-grid {
+  z-index: 2;
+  pointer-events: none;
+}
+
+.home-hero--portrait .home-hero-copy {
+  z-index: 2;
+  pointer-events: auto;
+}
+
+@media (min-width: 861px) {
+  .home-page .home-hero--portrait {
+    display: flex;
+    align-items: center;
+  }
+
+  .home-hero--portrait .home-hero-grid {
+    width: min(100% - 64px, 1320px);
+  }
+
+  .home-hero--portrait .home-hero-copy {
+    max-width: 46%;
+    text-align: left;
+  }
+
+  .home-page .home-hero--portrait h1 {
+    font-size: clamp(30px, 3.7vw, 56px);
+  }
+
+  .home-hero--portrait .home-hero-headline {
+    text-wrap: balance;
+  }
+
+  .home-hero--portrait .home-hero-phrase {
+    justify-self: start;
+    white-space: nowrap;
+  }
+
+  .home-hero--portrait .home-hero-lead {
+    margin-left: 0;
+  }
+
+  .home-hero--portrait .home-hero-actions {
+    justify-content: flex-start;
+  }
+}
+
+@media (max-width: 860px) {
+  .home-page .home-hero--portrait {
+    padding-top: calc(min(44vh, 380px) + 24px);
+  }
+
+  .dot-portrait-hint {
+    display: none;
+  }
+
+  .dot-portrait-pill {
+    top: min(44vh, 380px);
+    right: 16px;
+    bottom: auto;
+    max-width: calc(100% - 32px);
+    transform: translateY(calc(-100% - 12px));
+  }
+}

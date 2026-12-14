@@ -1,61 +1,70 @@
-
 import Image from 'next/image';
 import Link from 'next/link';
 import { existsSync } from 'node:fs';
 import path from 'node:path';
 import { founders, vision } from '@/data/team';
+import '../app/founder-advisors.css';
+
+const HIGHLIGHT = 'learn, see and decide';
+
+function Vision() {
+  const i = vision.indexOf(HIGHLIGHT);
+  if (i === -1) return <>{vision}</>;
+  return (
+    <>
+      {vision.slice(0, i)}
+      <em>{HIGHLIGHT}</em>
+      {vision.slice(i + HIGHLIGHT.length)}
+    </>
+  );
+}
 
 export default function FounderSection() {
+  const founder = founders[0];
+  if (!founder) return null;
+
+  const hasImage = existsSync(
+    path.join(process.cwd(), 'public', founder.image)
+  );
+
   return (
     <section
       id="founder"
-      className="home-founder"
+      className="fa-stage-wrap"
       aria-labelledby="founder-heading"
     >
       <div className="b2b-container">
+        <div className="fa-stage">
+          <div className="fa-text">
+            <p className="fa-eyebrow">From our founder</p>
 
-        <span className="home-founder-rule" aria-hidden="true" />
+            <h2 id="founder-heading" className="fa-quote">
+              <Vision />
+            </h2>
 
-        <h2 id="founder-heading" className="home-founder-heading">
-          {vision}
-        </h2>
-
-        <div className="home-founder-people">
-          {founders.map((founder) => {
-            const hasImage = existsSync(
-              path.join(process.cwd(), 'public', founder.image)
-            );
-
-            return (
-              <div className="home-founder-person" key={founder.id}>
-
-                <div className="home-founder-portrait">
-                  {hasImage ? (
-                    <Image
-                      src={founder.image}
-                      alt={founder.name}
-                      width={64}
-                      height={80}
-                    />
-                  ) : (
-                    <span>Photo</span>
-                  )}
-                </div>
-
-                <div className="home-founder-details">
-                  <h3>{founder.name}</h3>
-                  <p>{founder.role}</p>
-                </div>
-
+            <div className="fa-sign">
+              <div>
+                <h3>{founder.name}</h3>
+                <p>{founder.role}</p>
               </div>
-            );
-          })}
+              <span className="fa-sep" aria-hidden="true" />
+              <Link href="/about" className="fa-team-link">
+                Meet the team <span aria-hidden="true">→</span>
+              </Link>
+            </div>
+          </div>
+
+          {hasImage && (
+            <div className="fa-photo">
+              <Image
+                src={founder.image}
+                alt={founder.name}
+                width={380}
+                height={475}
+              />
+            </div>
+          )}
         </div>
-
-        <Link href="/about" className="home-founder-team-link">
-          Meet the team <span aria-hidden="true">→</span>
-        </Link>
-
       </div>
     </section>
   );

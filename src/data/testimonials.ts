@@ -5,12 +5,14 @@ export type Testimonial = {
   quote: string;
   logoSrc?: string;
   logoAlt?: string;
+  image?: string;
 };
 
 // Draft testimonials — subject to individual approval.
 export const placeholderTestimonials: Testimonial[] = [
   {
     name: 'Prof. Giancarlo Fortino',
+    image: '/team/giancarlo-fortino.jpg',
     role: 'Professor of Computer Engineering',
     company: 'University of Calabria',
     quote:
@@ -18,6 +20,7 @@ export const placeholderTestimonials: Testimonial[] = [
   },
   {
     name: 'Dr. Arvind Kumar',
+    image: '/team/arvind-kumar.jpg',
     role: 'Architecture',
     company: '',
     quote:
@@ -25,6 +28,7 @@ export const placeholderTestimonials: Testimonial[] = [
   },
   {
     name: 'Namerita Khanna',
+    image: '/team/namerita-khanna.jpg',
     role: 'Industry Advisor',
     company: '',
     quote:
