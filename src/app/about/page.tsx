@@ -132,10 +132,6 @@ export default function AboutPage() {
               The people behind the work
             </h1>
 
-            <p className="about-sub rv" style={{ '--d': '.12s' } as React.CSSProperties}>
-              Incubated at the IIIT Delhi Innovation and
-              Incubation Centre, New Delhi
-            </p>
 
             <div className="about-stack rv" style={{ '--d': '.18s' } as React.CSSProperties}>
               {founders.map((p, i) => (
