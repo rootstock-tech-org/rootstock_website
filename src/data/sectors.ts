@@ -107,8 +107,6 @@ const iris = edProject('iris');
 const circuit = edProject('circuit-studio');
 const smartseg = edProject('smartseg');
 const knowledgeMap = edProject('knowledge-map');
-const edustream = work('edustream');
-const voice = work('ai-tutor');
 
 const avsarVideo: VideoSpec = { src: avsar.media.src, alt: 'AVSAR product demonstration' };
 const aerisImage = imageOf(aeris, 'AERIS learning platform interface', 1894, 937);
@@ -142,26 +140,7 @@ const platformChapters: Chapter[] = [
     media: { type: 'image', image: irisImage, label: hostOf(productActions.iris.href!) },
     primary: productActions.iris,
   },
-  {
-    id: 'ed-edustream',
-    title: edustream.title,
-    tagline: edustream.tagline,
-    summary: edustream.summary,
-    // Drop the "AI tutor" wording from the tags on this page.
-    tags: edustream.tags.filter((t) => !/ai tutor/i.test(t)),
-    kicker: 'Adaptive learning',
-    media: { type: 'gallery', shots: pick(edustream.shots, [0, 2, 5, 7]), label: edustream.title },
-    productHref: `/products/${edustream.relatedProduct}`,
-    caseStudyHref: `/work/${edustream.slug}`,
-  },
 ];
-
-// Presented as "Voice Lessons & Chip Lab" with the description reworded.
-const voiceShots = pick(voice.shots, [0, 2, 5, 6]).map((shot, i) =>
-  i === 0
-    ? { ...shot, caption: 'Voice lesson: the slide is built as it is taught' }
-    : shot
-);
 
 const labChapters: Chapter[] = [
   {
@@ -179,17 +158,6 @@ const labChapters: Chapter[] = [
     kicker: 'Interactive lab',
     media: { type: 'image', image: smartsegImage, label: smartseg.title },
     primary: productActions.smartseg,
-  },
-  {
-    id: 'ed-voice',
-    title: 'Voice Lessons & Chip Lab',
-    tagline: voice.tagline,
-    summary:
-      'Lessons are taught out loud, with each slide built as it is spoken and every step lighting up in time with the narration. Learners can stop and ask by voice or text at any point. Beside it, a hands-on lab lets them simulate and synthesize Verilog, design a circuit in plain language and see it built on a 3D breadboard, and probe a transistor-level cross-section with live measurements.',
-    tags: voice.tags,
-    kicker: 'Voice lessons + lab',
-    media: { type: 'gallery', shots: voiceShots, label: 'Voice Lessons & Chip Lab' },
-    caseStudyHref: `/work/${voice.slug}`,
   },
 ];
 
@@ -211,10 +179,6 @@ export const edtech = {
   stats: [
     { figure: allEdChapters.length + 1, label: 'learning products' },
     { figure: 3, label: 'learning tracks' },
-    {
-      figure: allEdChapters.filter((c) => c.caseStudyHref).length,
-      label: 'case studies',
-    },
   ],
   tracks: [
     {
@@ -258,54 +222,12 @@ edtech.index = [
 
 const safesee = projectProduct('industry-5', 'safesee');
 const vision = work('vision-ai');
-const weld = work('weld-defect-detection');
-
-type SpecInput = {
-  slug: string;
-  id: string;
-  stage: string;
-  steps: number[];
-  big: string;
-  bigLabel: string;
-  impact: number[];
-};
-
-function spec({ slug, id, stage, steps, big, bigLabel, impact }: SpecInput) {
-  const p = product(slug);
-  return {
-    id,
-    stage,
-    industry: p.industry,
-    title: p.title,
-    tagline: p.tagline,
-    description: p.description,
-    steps: pick(p.features, steps),
-    big,
-    bigLabel,
-    impact: pick(p.businessImpact ?? [], impact),
-    href: `/products/${p.slug}`,
-    deployment: p.deploymentApproach,
-  };
-}
-
-const erpSpecs = [
-  spec({ slug: 'gateai', id: 'in-gateflow', stage: 'Gate', steps: [0, 2, 3, 5], big: 'Under 2 minutes', bigLabel: 'gate clearance time', impact: [0, 5, 7] }),
-  spec({ slug: 'inventoai', id: 'in-invensync', stage: 'Stores', steps: [0, 1, 2, 3], big: '20 to 30 percent', bigLabel: 'saved on inventory carrying costs', impact: [2, 3, 5] }),
-  spec({ slug: 'costingai', id: 'in-costengine', stage: 'Engineering', steps: [0, 2, 6, 7], big: '2 to 4 hours', bigLabel: 'saved per component', impact: [1, 2, 6] }),
-];
 
 export const industry5 = {
   ...base('industry-5', 'manufacturing', 'Industry 5.0', 'industrial', {
     title: 'See what this looks like on your floor.',
-    lead: 'Tell us where your teams spend time checking gates, stock, drawings or camera feeds. We’ll tell you honestly whether AI is the right fit.',
+    lead: 'Tell us where your teams rely on people watching camera feeds. We’ll tell you honestly whether AI is the right fit.',
   }),
-  flow: [
-    { number: '01', stage: 'Site', id: 'in-safesee', name: safesee.title, blurb: 'Camera intelligence on existing CCTV' },
-    { number: '02', stage: 'Gate', id: 'in-gateflow', name: erpSpecs[0].title, blurb: 'Scan-to-ERP inbound material entry' },
-    { number: '03', stage: 'Stores', id: 'in-invensync', name: erpSpecs[1].title, blurb: 'Inventory assistant over live ERP data' },
-    { number: '04', stage: 'Engineering', id: 'in-costengine', name: erpSpecs[2].title, blurb: 'Drawing to costing sheet' },
-    { number: '05', stage: 'Quality', id: 'in-weld', name: weld.title, blurb: weld.tagline },
-  ],
   safesee: {
     id: 'in-safesee',
     title: safesee.title,
@@ -320,36 +242,7 @@ export const industry5 = {
       shots: vision.shots,
     },
   },
-  specsIntro: {
-    eyebrow: 'Operations on your ERP',
-    title: 'From the factory gate to the costing sheet.',
-    lead: 'Three assistants that work on top of your existing ERP data, so teams spend less time typing, checking and searching.',
-  },
-  specs: erpSpecs,
-  weld: {
-    id: 'in-weld',
-    title: weld.title,
-    summary: weld.summary,
-    tags: weld.tags,
-    shots: weld.shots,
-    caseStudyHref: `/work/${weld.slug}`,
-  },
-  golive: {
-    title: 'A structured 3 month go-live.',
-    steps: [
-      { label: 'Connect', text: 'ERP integration, drawing repositories, scanners or cameras, and historical data understanding.' },
-      { label: 'Validate', text: 'Workflow configuration and live testing against real deliveries, manual costing sheets or prediction checks.' },
-      { label: 'Go live', text: 'Team onboarding and final deployment, without disrupting existing operations.' },
-    ],
-    note: 'Summarised from the deployment approach of GateFlow, InvenSync and CostEngine.',
-  },
-  index: [
-    { id: 'in-safesee', label: safesee.title },
-    { id: 'in-gateflow', label: erpSpecs[0].title },
-    { id: 'in-invensync', label: erpSpecs[1].title },
-    { id: 'in-costengine', label: erpSpecs[2].title },
-    { id: 'in-weld', label: weld.title },
-  ],
+  index: [{ id: 'in-safesee', label: safesee.title }],
 };
 
 // =====================================================================

@@ -30,6 +30,7 @@ const links = [
   { label: 'Our work', href: '/#work' },
   { label: 'Careers', href: '/careers' },
   { label: 'Clients', href: '/#clients' },
+  { label: 'Events', href: '/events' },
   { label: 'Contact', href: '/#contact' },
 ];
 
