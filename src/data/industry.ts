@@ -27,7 +27,7 @@ export const industryDetails: Record<
   },
 
   edtech: {
-    eyebrow: 'EDTECH',
+    eyebrow: 'EDUTECH',
     title: 'Learning beyond the classroom.',
     description:
       'Explore interactive learning environments, virtual laboratories and competency-based platforms designed to connect theoretical knowledge with practical experience.',

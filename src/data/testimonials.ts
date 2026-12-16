@@ -1,5 +1,6 @@
 export type Testimonial = {
   name: string;
+  tag?: string;
   role: string;
   company: string;
   quote: string;
@@ -13,6 +14,7 @@ export const placeholderTestimonials: Testimonial[] = [
   {
     name: 'Prof. Giancarlo Fortino',
     image: '/team/giancarlo-fortino.jpg',
+    tag: 'Mentor',
     role: 'Professor of Computer Engineering',
     company: 'University of Calabria',
     quote:
@@ -21,16 +23,18 @@ export const placeholderTestimonials: Testimonial[] = [
   {
     name: 'Dr. Arvind Kumar',
     image: '/team/arvind-kumar.jpg',
-    role: 'Architecture',
-    company: '',
+    tag: 'Mentor',
+    role: 'Architecture / Professor',
+    company: 'KTH, Sweden',
     quote:
       'RootStock’s approach to technology reflects a strong focus on intelligent architecture, scalability and thoughtful engineering.',
   },
   {
     name: 'Namerita Khanna',
     image: '/team/namerita-khanna.jpg',
-    role: 'Industry Advisor',
-    company: '',
+    tag: 'Industry Advisor',
+    role: 'Director',
+    company: 'NXP Semiconductors',
     quote:
       'RootStock demonstrates a strong understanding of industry needs, translating emerging technologies into practical and impactful solutions.',
   },

@@ -53,7 +53,6 @@ export const mentors = [
 export const teamMembers = [
   { id: 'shubhyansh-rai', name: 'Shubhyansh Rai', image: '/team/members/shubhyansh-rai.jpg' },
   { id: 'abhijeet-jha', name: 'Abhijeet Jha', image: '/team/members/abhijeet-jha.jpg' },
-  { id: 'om', name: 'Om', image: '/team/members/om.jpg' },
   { id: 'kanan-mittal', name: 'Kanan Mittal', image: '/team/kanan-mittal.jpeg' },
   { id: 'manik-zutshi', name: 'Manik Zutshi', image: '/team/members/manik-zutshi.jpg' },
   { id: 'palak-goel', name: 'Palak Goel', image: '/team/palak-goel.jpeg' },

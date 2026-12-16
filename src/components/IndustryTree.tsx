@@ -7,7 +7,7 @@ import Link from 'next/link';
 const industries = [
   {
     id: 'education',
-    title: 'EdTech',
+    title: 'EduTech',
     description: 'AI tutors · Interactive labs',
     href: '/solutions/education',
   },
@@ -205,14 +205,14 @@ export default function IndustryTree() {
             />
 
             <circle
-              className="home-tree-node"
+              className="home-tree-node home-tree-node-outer"
               cx="170"
               cy="80"
               r="20"
             />
 
             <circle
-              className="home-tree-node"
+              className="home-tree-node home-tree-node-outer"
               cx="830"
               cy="80"
               r="20"

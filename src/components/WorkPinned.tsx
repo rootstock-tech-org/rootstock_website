@@ -49,33 +49,33 @@ type Sector = {
 
 const SECTORS: Sector[] = [
   {
-    id: 'edtech',
-    sector: 'EdTech',
-    tag: 'EDTECH',
-    title: 'AVSAR',
-    description:
-      'Intelligent learning experiences for interactive, competency-based education and skill development.',
-    href: '/solutions/education',
-    media: {
-      type: 'video',
-      src: '/projects/avsar.mp4',
-      alt: 'AVSAR product demonstration',
-    },
-    fit: 'contain',
-    objectPosition: 'center center',
-  },
-  {
     id: 'industry-5',
     sector: 'Industry 5.0',
     tag: 'INDUSTRY 5.0',
     title: 'SafeSee',
     description:
-      'Sight intelligence on your existing CCTV infrastructure. Detect PPE violations, recognise faces, monitor restricted zones, count boxes, read number plates and track stock.',
+      'Sight intelligence for workplace safety and operational efficiency, powered by your existing CCTV infrastructure. Detect PPE violations, recognise faces, monitor restricted zones, count boxes, read number plates and track stock.',
     href: '/solutions/manufacturing',
     media: {
       type: 'video',
-      src: '/projects/computer-vision-work.mp4',
+      src: '/projects/safesee-demo.mp4',
       alt: 'SafeSee sight intelligence demonstration',
+    },
+    fit: 'contain',
+    objectPosition: 'center center',
+  },
+  {
+    id: 'edtech',
+    sector: 'EduTech',
+    tag: 'EDUTECH',
+    title: 'AVSAR',
+    description:
+      'An interactive learning platform for semiconductor technology and VLSI design, bringing complex engineering concepts to life.',
+    href: '/solutions/education',
+    media: {
+      type: 'video',
+      src: '/projects/avsar-demo.mp4',
+      alt: 'AVSAR product demonstration',
     },
     fit: 'contain',
     objectPosition: 'center center',
@@ -86,7 +86,7 @@ const SECTORS: Sector[] = [
     tag: 'FINANCE FOR BUSINESS',
     title: 'Finance Copilot',
     description:
-      'An AI-powered finance copilot that helps users understand financial information, ask questions in natural language and make informed decisions.',
+      'An AI-powered finance copilot that helps users understand financial information, ask questions in English, Hindi or Hinglish, and make informed financial decisions.',
     href: '/solutions/financial-services',
     media: {
       type: 'video',
@@ -448,7 +448,7 @@ export default function WorkPinned() {
                 </p>
 
                 <h2 id="solutions-heading">
-                  Proven solutions across industries
+                  Proven solutions across {activeSector.sector}
                 </h2>
 
               </div>

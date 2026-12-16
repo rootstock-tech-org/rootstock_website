@@ -36,7 +36,7 @@ export const events: SiteEvent[] = [
     title: 'Symposium on Embedded Intelligence',
     date: '2026-12-11',
     description:
-      'Guests from manufacturing, Industry 5.0 and EdTech joined us, with Prof. Giancarlo Fortino, Dr. Rashmi Chawla and Dr. Anuj Grover. We walked through our five products: Camera Intelligence, CostEngine, Digital Twins, AVSAR and skilling, and Copilots for business finance.',
+      'Guests from manufacturing, Industry 5.0 and EduTech joined us, with Prof. Giancarlo Fortino, Dr. Rashmi Chawla and Dr. Anuj Grover. We walked through our five products: Camera Intelligence, CostEngine, Digital Twins, AVSAR and skilling, and Copilots for business finance.',
     image: '/events/symposium-embedded-intelligence.jpg',
     imageAlt: 'Guests and the RootStock team at the Symposium on Embedded Intelligence',
     link: {

@@ -92,7 +92,7 @@ const base = (
 });
 
 // =====================================================================
-// 1 · EdTech  →  /solutions/education
+// 1 · EduTech  →  /solutions/education
 // =====================================================================
 
 const edProject = (id: string) => projectProduct('edtech', id);
@@ -164,7 +164,7 @@ const labChapters: Chapter[] = [
 const allEdChapters = [...platformChapters, ...labChapters];
 
 export const edtech = {
-  ...base('edtech', 'education', 'EdTech', 'classroom.', {
+  ...base('edtech', 'education', 'EduTech', 'classroom.', {
     title: 'Bring these learning tools to your institution.',
     lead: 'Tell us about your learners, courses and training goals. We’ll show you which products fit and how a pilot would work.',
   }),

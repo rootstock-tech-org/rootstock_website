@@ -12,5 +12,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...workItems.map(({ slug }) => ({ url: `${base}/work/${slug}`, changeFrequency: 'monthly' as const, priority: 0.6 })),
     { url: `${base}/careers`, changeFrequency: 'monthly', priority: 0.4 },
     { url: `${base}/events`, changeFrequency: 'monthly', priority: 0.4 },
+    { url: `${base}/blog`, changeFrequency: 'weekly', priority: 0.5 },
   ];
 }
