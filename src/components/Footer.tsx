@@ -45,7 +45,7 @@ export default function Footer() {
 
           <div className="cf-col">
             <h2>Contact</h2>
-            <a href="mailto:info@rootstocktech.co.in">info@rootstocktech.co.in</a>
+            <a href="mailto:admin@rootstocktech.co.in">admin@rootstocktech.co.in</a>
             <a href="tel:+918085522102">+91 80855 22102</a>
             <PilotButton className="cf-link-btn">Discuss a pilot ↗</PilotButton>
           </div>

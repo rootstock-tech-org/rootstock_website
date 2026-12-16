@@ -1,0 +1,28 @@
+/* =========================================
+   HERO → SOFT PARALLAX FADE
+   As the hero scrolls away its copy drifts up more slowly than the page,
+   fading and softly blurring, while the background lags behind with a
+   gentle zoom. --hf-p (0 → 1) is set by HeroScrollFade.
+   ========================================= */
+
+.hero-fade {
+  --hf-p: 0;
+}
+
+.hero-fade .home-hero-copy {
+  opacity: calc(1 - 1.3 * var(--hf-p));
+  filter: blur(calc(6px * var(--hf-p)));
+  transform: translate3d(0, calc(160px * var(--hf-p)), 0);
+  will-change: transform, opacity;
+}
+
+.hero-fade .home-hero-background {
+  transform: translate3d(0, calc(100px * var(--hf-p)), 0) scale(calc(1 + .06 * var(--hf-p)));
+  transform-origin: 50% 100%;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-fade .home-hero-copy,
+  .hero-fade .home-hero-background { opacity: 1; filter: none; transform: none; }
+}

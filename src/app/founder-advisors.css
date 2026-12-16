@@ -6,11 +6,11 @@
   overflow: hidden;
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
-  column-gap: clamp(24px, 4vw, 64px);
-  align-items: stretch;
+  column-gap: clamp(24px, 4vw, 56px);
+  align-items: end;
   min-height: 0;
-  padding-bottom: 110px;
-  border-radius: 28px;
+  padding-bottom: 120px;
+  border-radius: 24px;
   background:
     radial-gradient(55% 80% at 85% 40%, rgba(111, 211, 86, .18), transparent 70%),
     linear-gradient(150deg, #0f2a22, #0b1c17);
@@ -31,7 +31,7 @@
 .fa-text {
   position: relative;
   z-index: 1;
-  padding: clamp(36px, 5vw, 64px) clamp(28px, 5vw, 64px) 0;
+  padding: 40px 0 0 clamp(24px, 4vw, 56px);
 }
 
 .fa-eyebrow {
@@ -57,61 +57,56 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 22px;
-  margin-top: 28px;
+  gap: 14px;
+  margin-top: 22px;
 }
 
 .home-page .fa-sign h3 { margin: 0; color: #fff; font-size: 20px; font-weight: 700; }
 .fa-sign p { margin: 3px 0 0; color: #a9d8b4; font-size: 14.5px; }
-.fa-sep { width: 1px; height: 38px; background: rgba(255, 255, 255, .18); }
 
-.fa-team-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding-bottom: 2px;
-  border-bottom: 1px solid currentColor;
-  color: #6fd356;
-  font-weight: 600;
-  text-decoration: none;
-}
-
-.fa-team-link span { transition: transform .2s; }
-.fa-team-link:hover { color: #fff; }
-.fa-team-link:hover span { transform: translateX(4px); }
-
-.fa-photo {
-  position: relative;
-  z-index: 1;
-  align-self: end;
-  justify-self: end;
-  width: clamp(200px, 18vw, 250px);
-  margin: 40px clamp(28px, 5vw, 64px) 0 0;
-}
-
-.fa-photo img {
-  display: block;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 4 / 5;
+.fa-avatar {
+  flex: none;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
   object-fit: cover;
   object-position: 50% 18%;
-  border-radius: 200px 200px 0 0;
-  -webkit-mask-image: linear-gradient(#000 78%, transparent);
-  mask-image: linear-gradient(#000 78%, transparent);
 }
 
-.fa-photo::before {
-  content: "";
-  position: absolute;
-  inset: -12px -12px 0;
-  border: 1px solid rgba(111, 211, 86, .3);
-  border-bottom: 0;
-  border-radius: 212px 212px 0 0;
+.fa-cta {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 14px;
+  padding: 0 clamp(24px, 4vw, 56px) 0 0;
 }
+
+.fa-cta small { color: #a9d8b4; font-size: 13.5px; }
+
+.fa-team-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 15px 24px;
+  border-radius: 999px;
+  background: #6fd356;
+  color: #0b1c17;
+  font-size: 15.5px;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: transform .25s, box-shadow .25s, background .25s;
+}
+
+.fa-team-btn span { transition: transform .25s; }
+.fa-team-btn:hover { background: #fff; transform: translateY(-2px); box-shadow: 0 14px 28px -14px rgba(0, 0, 0, .6); }
+.fa-team-btn:hover span { transform: translateX(4px); }
+.fa-team-btn:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
 
 /* advisor cards lifted over the panel's bottom edge */
-.fa-lift { position: relative; z-index: 2; margin-top: -86px; padding-bottom: 64px; }
+.fa-lift { position: relative; z-index: 2; margin-top: -84px; padding-bottom: 64px; }
 .fa-lift-inner { padding: 0 clamp(16px, 3vw, 36px); }
 
 .fa-lift-head { display: flex; align-items: center; gap: 14px; margin: 0 0 14px 4px; }
@@ -168,6 +163,7 @@
 }
 
 .home-page .fa-who h3 { margin: 0; color: var(--b2b-ink, #12313d); font-size: 15.5px; font-weight: 700; }
+.fa-who p.fa-who-tag { margin: 2px 0 0; color: var(--b2b-ink, #12313d); font-weight: 600; }
 .fa-who p { margin: 2px 0 0; color: var(--b2b-muted, #5f7069); font-size: 13px; line-height: 1.4; }
 
 /* reveal (enhancement only) */
@@ -188,36 +184,20 @@
 }
 
 @media (max-width: 980px) {
-  .fa-stage { grid-template-columns: 1fr; padding-bottom: 110px; }
-
-  .fa-photo {
-    order: -1;
-    justify-self: start;
-    align-self: start;
-    width: 112px;
-    margin: 32px 0 0 clamp(22px, 5vw, 64px);
-  }
-
-  .fa-photo img {
-    aspect-ratio: 1;
-    border-radius: 50%;
-    -webkit-mask-image: none;
-    mask-image: none;
-    box-shadow: 0 0 0 4px rgba(111, 211, 86, .25);
-  }
-
-  .fa-photo::before { display: none; }
-  .fa-text { padding-top: 20px; }
+  .fa-stage { grid-template-columns: 1fr; row-gap: 24px; }
+  .fa-text { padding: 36px 28px 0; }
+  .fa-cta { flex-direction: row; flex-wrap: wrap; align-items: center; padding: 0 28px; }
   .fa-cards { grid-template-columns: 1fr; }
 }
 
 @media (max-width: 760px) {
   .fa-stage-wrap { padding-top: 32px; }
-  .fa-stage { border-radius: 22px; }
-  .fa-text { padding: 20px 22px 0; }
+  .fa-stage { border-radius: 20px; padding-bottom: 100px; }
+  .fa-text { padding: 28px 22px 0; }
+  .fa-cta { padding: 0 22px; }
+  .fa-team-btn { width: 100%; justify-content: center; }
   .home-page .fa-quote { font-size: 21px; }
-  .fa-sep { display: none; }
-  .fa-lift { padding-bottom: 44px; }
+  .fa-lift { padding-bottom: 44px; margin-top: -76px; }
   .fa-lift-inner { padding: 0 10px; }
   .fa-card { padding: 22px 20px 18px; }
 }

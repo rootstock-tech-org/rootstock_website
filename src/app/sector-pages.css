@@ -134,7 +134,7 @@
 .sp-km .sp-shot { border-color: rgba(255, 255, 255, .12); box-shadow: 0 40px 80px -40px rgba(0, 0, 0, .6); }
 
 /* ---------- 2 · Industry 5.0 ---------- */
-.sp-in .sp-hero { padding: 52px 0 0; background: linear-gradient(180deg, #fff, #f6f4f0); }
+.sp-in .sp-hero { padding: 52px 0 64px; background: linear-gradient(180deg, #fff, #f6f4f0); }
 .sp-hero-top { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(28px, 5vw, 72px); align-items: end; margin-top: 26px; }
 .sp-in h1 { font-size: clamp(42px, 5.2vw, 76px); line-height: .96; letter-spacing: -.058em; }
 .sp-in h1 em { color: var(--sp-copper); }

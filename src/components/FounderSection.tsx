@@ -43,27 +43,28 @@ export default function FounderSection() {
             </h2>
 
             <div className="fa-sign">
+              {hasImage && (
+                <Image
+                  className="fa-avatar"
+                  src={founder.image}
+                  alt={founder.name}
+                  width={112}
+                  height={112}
+                />
+              )}
               <div>
                 <h3>{founder.name}</h3>
                 <p>{founder.role}</p>
               </div>
-              <span className="fa-sep" aria-hidden="true" />
-              <Link href="/about" className="fa-team-link">
-                Meet the team <span aria-hidden="true">→</span>
-              </Link>
             </div>
           </div>
 
-          {hasImage && (
-            <div className="fa-photo">
-              <Image
-                src={founder.image}
-                alt={founder.name}
-                width={380}
-                height={475}
-              />
-            </div>
-          )}
+          <div className="fa-cta">
+            <Link href="/about" className="fa-team-btn">
+              Meet the team <span aria-hidden="true">→</span>
+            </Link>
+            <small>The people behind the work</small>
+          </div>
         </div>
       </div>
     </section>

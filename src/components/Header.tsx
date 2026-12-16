@@ -30,6 +30,8 @@ const links = [
   { label: 'Our work', href: '/#work' },
   { label: 'Careers', href: '/careers' },
   { label: 'Clients', href: '/#clients' },
+  { label: 'Events', href: '/events' },
+  { label: 'Blog', href: '/blog' },
   { label: 'Contact', href: '/#contact' },
 ];
 
@@ -49,55 +51,42 @@ export default function Header({ activeSection }: HeaderProps) {
 
     if (pathname !== '/') return;
 
-    const workSection = document.getElementById('work');
+    let frame = 0;
 
-    if (!workSection) return;
-
-    let observer: IntersectionObserver | null = null;
-
+    // Dark while the Our Work section (including its pinned scroll
+    // track) runs under the navbar. Re-queried each time so it keeps
+    // working if the section is re-rendered.
     function updateTheme() {
-      const rect = workSection!.getBoundingClientRect();
+      frame = 0;
+
+      const rect = document
+        .getElementById('work')
+        ?.getBoundingClientRect();
 
       const isInsideWork =
+        !!rect &&
         rect.top <= HEADER_HEIGHT &&
         rect.bottom > HEADER_HEIGHT;
 
       setTheme(isInsideWork ? 'dark' : 'light');
     }
 
-    function createObserver() {
-      observer?.disconnect();
-
-      const bottomMargin = Math.max(
-        0,
-        window.innerHeight - HEADER_HEIGHT - 1
-      );
-
-      observer = new IntersectionObserver(
-        () => updateTheme(),
-        {
-          root: null,
-          rootMargin: `-${HEADER_HEIGHT}px 0px -${bottomMargin}px 0px`,
-          threshold: 0,
-        }
-      );
-
-      observer.observe(workSection!);
-
-      updateTheme();
+    function scheduleUpdate() {
+      if (!frame) {
+        frame = window.requestAnimationFrame(updateTheme);
+      }
     }
 
-    createObserver();
+    updateTheme();
 
-    window.addEventListener('resize', createObserver);
+    window.addEventListener('scroll', scheduleUpdate, { passive: true });
+    window.addEventListener('resize', scheduleUpdate);
 
     return () => {
-      observer?.disconnect();
+      window.cancelAnimationFrame(frame);
 
-      window.removeEventListener(
-        'resize',
-        createObserver
-      );
+      window.removeEventListener('scroll', scheduleUpdate);
+      window.removeEventListener('resize', scheduleUpdate);
     };
   }, [pathname]);
 
@@ -159,8 +148,8 @@ export default function Header({ activeSection }: HeaderProps) {
             <Image
               src="/RootStock.jpeg"
               alt=""
-              width={38}
-              height={38}
+              width={56}
+              height={56}
               priority
             />
           </div>

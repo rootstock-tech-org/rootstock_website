@@ -110,11 +110,11 @@ export default function ContactSection() {
             data-reveal="up"
             style={{ '--reveal-i': 3 } as CSSProperties}
           >
-            <a className="cf-method" href="mailto:info@rootstocktech.co.in">
+            <a className="cf-method" href="mailto:admin@rootstocktech.co.in">
               <span className="cf-ic"><MailIcon /></span>
               <span>
                 <small>Email us</small>
-                <b>info@rootstocktech.co.in</b>
+                <b>admin@rootstocktech.co.in</b>
               </span>
               <span className="cf-arr"><ArrowIcon /></span>
             </a>
@@ -141,11 +141,6 @@ export default function ContactSection() {
               </span>
               <span className="cf-arr"><ArrowIcon /></span>
             </a>
-
-            <p className="cf-inc">
-              <PinIcon />
-              Incubated at the IIIT Delhi Innovation and Incubation Centre, New Delhi
-            </p>
           </div>
         </div>
       </div>

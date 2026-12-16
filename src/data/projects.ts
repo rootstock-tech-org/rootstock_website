@@ -78,7 +78,7 @@ export const projects: Project[] = [
           'Camera intelligence on your existing CCTV infrastructure. Detect PPE violations, recognise faces, monitor restricted zones, count boxes, read number plates and track stock.',
         media: {
           type: 'video',
-          src: '/projects/computer-vision-work.mp4',
+          src: '/projects/safesee-demo.mp4',
           alt: 'SafeSee camera intelligence and PPE detection demonstration',
         },
       },
@@ -91,7 +91,7 @@ export const projects: Project[] = [
 
   {
     id: 'edtech',
-    category: 'EdTech',
+    category: 'EduTech',
     products: [
       {
         id: 'avsar',
@@ -100,7 +100,7 @@ export const projects: Project[] = [
           'AI-powered tutoring for interactive, competency-based learning and skill development.',
         media: {
           type: 'video',
-          src: '/projects/avsar.mp4',
+          src: '/projects/avsar-demo.mp4',
           alt: 'AVSAR AI tutor demonstration',
         },
       },

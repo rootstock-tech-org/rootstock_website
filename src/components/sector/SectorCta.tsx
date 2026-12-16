@@ -26,10 +26,10 @@ export default function SectorCta({
           </div>
 
           <div className="cf-right">
-            <a className="cf-method" href="mailto:info@rootstocktech.co.in">
+            <a className="cf-method" href="mailto:admin@rootstocktech.co.in">
               <span>
                 <small>Email us</small>
-                <b>info@rootstocktech.co.in</b>
+                <b>admin@rootstocktech.co.in</b>
               </span>
             </a>
             <a className="cf-method" href="tel:+918085522102">

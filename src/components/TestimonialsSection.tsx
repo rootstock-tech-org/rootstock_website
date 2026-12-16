@@ -64,6 +64,7 @@ export default function TestimonialsSection() {
                     )}
                     <div>
                       <h3>{t.name}</h3>
+                      {t.tag && <p className="fa-who-tag">{t.tag}</p>}
                       <p>
                         {[t.role, t.company].filter(Boolean).join(', ')}
                       </p>

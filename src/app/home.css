@@ -294,6 +294,11 @@ button.home-link { padding:0; border:0; background:none; cursor:pointer; }
   transform-origin: center;
 }
 
+.home-tree-node-outer {
+  fill: var(--tree-dark-green);
+  stroke: var(--tree-dark-green);
+}
+
 .home-tree-node-centre {
   fill: var(--tree-dark-green);
   stroke: var(--tree-dark-green);
@@ -441,6 +446,48 @@ button.home-link { padding:0; border:0; background:none; cursor:pointer; }
   .home-industry-tree.is-ready .home-tree-label:focus-within {
     opacity: 1;
     animation: none;
+  }
+}
+
+/* Desktop: size the whole tree (heading + diagram) to fit one viewport, no scrolling */
+@media (min-width: 751px) {
+  .home-industry-tree {
+    padding: 32px 0;
+  }
+
+  .home-tree-rule {
+    margin: 12px auto 14px;
+  }
+
+  .home-tree-description {
+    font-size: 16px;
+    line-height: 1.5;
+  }
+
+  .home-tree-diagram {
+    margin-top: 8px;
+    max-width: min(1000px, max(620px, calc((100vh - 360px) * 1.6667)));
+  }
+
+  .home-page .home-tree-label h3 {
+    font-size: clamp(15px, 1.5vw, 18px);
+  }
+
+  /* Sit industry labels just above their tree nodes */
+  .home-tree-label-education,
+  .home-tree-label-finance {
+    top: calc(100px + (100% - 100px) * .113 - 10px);
+    width: 34%;
+    transform: translate(-50%, -100%);
+  }
+
+  .home-tree-label-manufacturing {
+    top: calc(100px + (100% - 100px) * .063 - 10px);
+    transform: translate(-50%, -100%);
+  }
+
+  .home-tree-label p {
+    font-size: 12.5px;
   }
 }
 
